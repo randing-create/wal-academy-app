@@ -155,6 +155,17 @@ button.chip { background: transparent; }
 .dur { position: absolute; right: 8px; bottom: 8px; font-family: var(--mono); font-size: 11px; background: var(--bg); color: var(--ink); padding: 2px 6px; border-radius: 4px; }
 .clip h3 { font-size: .98rem; letter-spacing: -.015em; line-height: 1.3; }
 .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.clip .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.clip .frame .play, .clip .frame .dur { position: relative; z-index: 1; }
+.clip .frame .dur { position: absolute; }
+.shorts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.shorts .frame { aspect-ratio: 9 / 16; }
+.shorts h3 { font-size: .9rem; font-weight: 600; }
+.tier-free { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 40%, transparent); }
+.tier-mem { color: var(--warm); border-color: color-mix(in srgb, var(--warm) 40%, transparent); }
+.zone { display: flex; flex-direction: column; gap: 22px; padding: 22px; border: 1px solid var(--rule-soft); border-radius: 12px; }
+@media (max-width: 1000px) { .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zone { padding: 16px; } }
 
 /* lesson */
 .lesson { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
@@ -307,6 +318,32 @@ const CLIPS = [
   { k: 'share', min: '2:55', title: T('Make a one-minute demo of your work', '给作品做一个一分钟 demo'), tool: 'NotebookLM' },
 ];
 
+const YT_CHANNEL = 'https://www.youtube.com/@WoMenAILab';
+const YT = {
+  shorts: [
+    ['i3DH3KlcRdE', 'The only way to learn about AI is to start building'],
+    ['NVp46GVQ6aI', 'We’re all just like three years old with ChatGPT'],
+    ['xH-t3_SWjFY', 'AI is the most generous teacher ever'],
+    ['XuDdTTszvWE', 'We keep each other going'],
+    ['mwjg83wQxyY', 'If we were not doing this together, we might end up doing nothing'],
+    ['AbubMeEoQTc', 'It doesn’t make sense for me to interview Fei-Fei Li for how to use AI'],
+  ],
+  talks: [
+    ['tfTxVlGHb7I', T('Is It Too Much to Dream? Reimagining Our Future with AI', 'Is It Too Much to Dream? 和 AI 一起重新想象未来'), '1:00:59', T('Conversation', '对谈')],
+  ],
+  lives: [
+    ['9wswAR9M9oM', T('Exploring AI Tools Live: A Membership Platform Demo with Claude', 'Claude 实测：不写代码，现场搭会员平台 Demo'), '30:51', T('Live build', '直播实测')],
+    ['xpsb61i_FLM', T('Exploring AI Tools Live: Making PPT & Excel with GLM 5.3', 'GLM 5.3 实测：AI 现场做 PPT 和 Excel'), '55:41', T('Live build', '直播实测')],
+  ],
+};
+const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+function ytCard(id, title, dur, kind, short) {
+  const href = short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
+  return `<a class="clip" href="${href}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+    <div class="frame"><img src="${ytThumb(id)}" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span>${dur ? `<span class="dur">${dur}</span>` : ''}</div>
+    ${kind ? `<span class="kicker">${esc(t(kind))} · YouTube ↗</span>` : ''}<h3>${esc(short ? '“' + title + '”' : t(title))}</h3></a>`;
+}
+
 const PROJECTS = [
   { id: 'p17', name: T('Grow with AI', 'Grow with AI'), cat: 'Tools', by: 'Ran', img: 'media/grow.png', sum: T('An interactive thought experiment about starting, learning, and keeping your own judgment.', '一个互动思想实验：关于开始、学习，以及保持自己的判断。'), q: T('Which assumption would you change first?', '你会先改哪个假设？'), tags: ['Codex', 'Interactive model'], n: 14 },
   { id: 'p13', name: T('Beethoven, seen from the inside', '从内部看贝多芬'), cat: 'Creative', by: 'Ran', img: 'media/beethoven.png', sum: T('A visual interpretation of Beethoven’s Fifth, moving through unease, struggle, and co-creation.', '对贝多芬第五交响曲的视觉诠释，穿过不安、挣扎与共创的可能。'), q: T('Where do you feel the music and the image connect?', '你在哪里感觉到音乐和画面连在一起？'), tags: ['ChatGPT', 'Claude', 'HTML animation'], n: 9 },
@@ -413,7 +450,7 @@ V.home = () => {
         <div class="stack" style="display:grid;gap:6px">
           <h2 class="h2">${t(T('Lab Call: show what you tried', 'Lab Call：带上你试过的东西'))}</h2>
           <p class="small muted">${t(T('Sunday · 16:00–17:00 CET · online · open to all members. Live building, then 3-minute shares.', '周日 · 16:00–17:00 CET · 线上 · 所有会员可参加。先现场 build，再每人 3 分钟分享。'))}</p>
-          <div class="row"><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Save my seat', '预留位置'))}</button><span class="small dim">${t(T('Recording goes to Learn → Live replays', '录像会放进 Learn → 直播回放'))}</span></div>
+          <div class="row"><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Save my seat', '预留位置'))}</button><span class="small dim">${t(T('The recording goes to Learn, free on YouTube', '录像会放进 Learn，在 YouTube 免费看'))}</span></div>
         </div>
       </div>
     </section>
@@ -432,31 +469,39 @@ V.learn = () => `
     <p class="lede">${t(T('Short clips, one exercise each, and a path that ends with something real. Watch the messy process, then try it on your own project.', '短课，每节一个练习，一条最后能做出真东西的路径。看真实、不完美的过程，然后用在你自己的项目上。'))}</p>
   </div>
 
+  <section class="zone">
+    <div class="sec-top">
+      <div><span class="chip tier-free">${t(T('Free', '免费'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Start free on YouTube', '先在 YouTube 免费看'))}</h2></div>
+      <a class="small" href="${YT_CHANNEL}" target="_blank" rel="noopener">${t(T('WoMen AI Lab on YouTube', 'WoMen AI Lab 的 YouTube 频道'))} ↗</a>
+    </div>
+    <div class="sec"><span class="kicker">${t(T('Shorts · under a minute', 'Shorts · 一分钟内'))}</span>
+      <div class="shorts">${YT.shorts.map(([id, ti]) => ytCard(id, ti, '', null, true)).join('')}</div></div>
+    <div class="grid g3">
+      ${YT.talks.map(([id, ti, d, k]) => ytCard(id, ti, d, k, false)).join('')}
+      ${YT.lives.map(([id, ti, d, k]) => ytCard(id, ti, d, k, false)).join('')}
+    </div>
+    <p class="small dim">${t(T('Conversations and live builds: the messy process, unedited. Module 01 of the core path is free too.', '对谈和直播：不剪辑、不完美的真实过程。核心路径的第 01 模块也免费。'))}</p>
+  </section>
+
+  <div class="sec-top"><div><span class="chip tier-mem">${t(T('Members', '会员'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Learn step by step, with feedback', '跟着路径学，有人给反馈'))}</h2></div><a class="small" href="#join">${t(T('See membership', '查看会员'))} →</a></div>
+
   <section class="sec">
     <div class="sec-top"><div><span class="kicker m">${t(T('Core path · 5 modules · about 8 weeks', '核心路径 · 5 个模块 · 约 8 周'))}</span><h2 class="h2" style="margin-top:6px">From GenAI to Agency</h2></div><span class="small dim">${t(T('Built from the Fall Cohort 2026 sessions', '来自 2026 秋季共创营的课程'))}</span></div>
     <div class="path">${MODULES.map(m => `
       <div class="mod ${m.state}">
         <span class="n">${m.state === 'done' ? '✓ ' : ''}${m.n}</span>
-        <div style="min-width:0;display:grid;gap:3px"><h3>${t(m.title)}</h3><p>${t(m.d)}</p></div>
+        <div style="min-width:0;display:grid;gap:3px"><h3>${t(m.title)} <span class="chip ${m.n === '01' ? 'tier-free' : 'tier-mem'}" style="margin-left:6px;vertical-align:2px">${m.n === '01' ? t(T('Free', '免费')) : t(T('Members', '会员'))}</span></h3><p>${t(m.d)}</p></div>
         ${m.state === 'now' ? `<a class="btn sm" href="#lesson">${t(T('Continue', '继续'))} · ${m.done}/${m.lessons}</a>` : `<span class="chip ${m.state === 'done' ? 'm' : ''}">${m.state === 'done' ? t(T('Done', '已完成')) : m.lessons + ' ' + t(T('lessons', '节'))}</span>`}
       </div>`).join('')}</div>
   </section>
 
   <section class="sec">
     <div class="sec-top">
-      <div><span class="kicker">${t(T('Skill clips · 3–5 minutes', '技能短课 · 3–5 分钟'))}</span><h2 class="h2" style="margin-top:6px">${t(T('One move at a time', '一次学一招'))}</h2></div>
+      <div><span class="kicker">${t(T('Skill clips · 3–5 minutes · members', '技能短课 · 3–5 分钟 · 会员'))}</span><h2 class="h2" style="margin-top:6px">${t(T('One move at a time', '一次学一招'))}</h2></div>
       <div class="filters" role="group" aria-label="Filter">${[['all', T('All', '全部')], ['start', T('Getting started', '入门')], ['build', T('Building', '动手做')], ['share', T('Sharing', '分享')]].map(([k, l]) => `<button type="button" class="chip ${S.skill === k ? 'on' : ''}" data-act="skill" data-k="${k}">${t(l)}</button>`).join('')}</div>
     </div>
     <div class="grid g3">${CLIPS.filter(c => S.skill === 'all' || c.k === S.skill).map(clipCard).join('')}</div>
     <p class="small dim">${t(T('Clip titles come from real Lab project stories. Videos are placeholders in this prototype.', '短课标题来自实验室里真实的项目故事。原型里的视频是占位。'))}</p>
-  </section>
-
-  <section class="sec">
-    <div class="sec-top"><h2 class="h2">${t(T('Live replays', '直播回放'))}</h2></div>
-    <div class="grid g3">
-      ${[[T('Building Grove, live', '直播：做 Grove'), '52:10', T('Ran builds in public, prompts in Chinese', 'Ran 公开 build，用中文写 prompt')], [T('AI learns AI · 海马星球 talk', 'AI 学 AI · 海马星球分享'), '1:24:00', T('Co-hosted talk, edited to chapters', '联合分享，按章节剪辑')], [T('From GenAI to Agency · Munich meetup', 'From GenAI to Agency · 慕尼黑 meetup'), '38:45', T('Meetup #01 recap', 'Meetup #01 回顾')]].map(([a, d, b]) => `
-      <a class="clip" href="#lesson" style="color:inherit;text-decoration:none"><div class="frame"><span class="play" aria-hidden="true"></span><span class="dur">${d}</span></div><span class="kicker">${t(b)}</span><h3>${t(a)}</h3></a>`).join('')}
-    </div>
   </section>`;
 
 V.lesson = () => {
@@ -626,7 +671,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.1.1</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.1.2</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
