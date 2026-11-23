@@ -560,9 +560,9 @@ V.cohort = () => `
 
 V.grove = () => `
   <div class="head">
-    <span class="eyebrow">${t(T('Grove · by WoMen AI Lab', 'Grove · WoMen AI Lab 出品'))}</span>
+    <span class="eyebrow">${t(T('Grove · the builder’s journal', 'Grove · 动手者的日志'))}</span>
     <h1 class="h1">${t(T('Make the thing you keep <em>putting off</em>.', '把一件拖了很久的事<em>做出来</em>。'))}</h1>
-    <p class="lede">${t(T('Lessons give you the move. Grove keeps you going between lessons: one small step each time you sit down to it, one real reaction each week.', '课程教你方法，Grove 让你在两节课之间坚持：每次坐下来走一小步，每周拿到一次真实反馈。'))}</p>
+    <p class="lede">${t(T('One small step a day, one real reaction a week. Lessons give you the move; Grove keeps you building between them.', '每天一小步，每周一次真实反馈。课程教你方法，Grove 让你在两节课之间继续动手。'))}</p>
   </div>
   <div class="grid g-hero" style="align-items:center">
     <div style="display:grid;gap:18px">
@@ -626,7 +626,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.1.0</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.1.1</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
