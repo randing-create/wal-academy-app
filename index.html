@@ -161,6 +161,14 @@ button.chip { background: transparent; }
 .shorts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .shorts .frame { aspect-ratio: 9 / 16; }
 .shorts h3 { font-size: .9rem; font-weight: 600; }
+.upd p { font-size: 15px; }
+.qbox { border-left: 2px solid var(--mint); padding: 6px 0 6px 12px; display: grid; gap: 4px; }
+.qbox p { font-weight: 600; letter-spacing: -.01em; }
+.pinned { border-color: color-mix(in srgb, var(--mint) 45%, transparent); background: linear-gradient(180deg, var(--mint-glow), transparent 70%), var(--bg-card); }
+.weeks { display: grid; gap: 0; border-left: 2px solid var(--rule); margin-left: 6px; }
+.wk { position: relative; padding: 0 0 22px 22px; display: grid; gap: 8px; }
+.wk::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--mint); }
+.decided { font-size: 14px; color: var(--ink); background: var(--bg-raised); border-radius: 8px; padding: 8px 12px; }
 .tier-free { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 40%, transparent); }
 .tier-mem { color: var(--warm); border-color: color-mix(in srgb, var(--warm) 40%, transparent); }
 .zone { display: flex; flex-direction: column; gap: 22px; padding: 22px; border: 1px solid var(--rule-soft); border-radius: 12px; }
@@ -289,15 +297,16 @@ const S = {
   reacted: {},
   tab: 'notes',
   filter: 'All',
+  pid: 'pottery',
+  weekQ: T('Will one person who needs a pottery class try my booking page?', '会不会有一个真正需要陶艺课的人，愿意试一下我的预约页面？'),
   skill: 'all',
 };
 
 const NAV = [
   ['home', T('Home', '首页'), T('today', '今天')],
   ['learn', T('Learn', '学'), T('paths · clips', '路径 · 短课')],
-  ['lab', T('Lab', '实验室'), T('build in public', '公开共创')],
-  ['cohort', T('Cohort', '共创营'), T('small group', '小组')],
-  ['grove', T('Grove', 'Grove'), T('daily check-in', '每日打卡')],
+  ['projects', T('Projects', '项目'), T('build in public', '公开共创')],
+  ['circle', T('Circle', '圈子'), T('your people', '你的小组')],
   ['join', T('Join', '加入'), T('membership', '会员')],
 ];
 
@@ -353,6 +362,33 @@ const PROJECTS = [
   { id: 'p5', name: T('Chinese reading, through stories', '用故事学认字'), cat: 'Apps', by: 'Bing', img: '', sum: T('An experiment in helping a child learn Chinese characters through stories and track what sticks.', '用故事帮孩子认汉字，并记录哪些记住了。'), q: T('How do you make a first project small enough to learn from?', '怎样让第一个项目小到能从中学到东西？'), tags: ['Codex', 'Learning experiment'], n: 8 },
 ];
 
+const P_ = (i, c, name) => ({ i, c, name });
+const LIVE = [
+  { id: 'pottery', by: P_('M', '', 'Mei'), title: T('A booking page for pottery classes', '陶艺课的预约页面'), forWho: T('people nearby who want to try pottery', '附近想试试陶艺的人'), week: 3, status: T('In progress', '进行中'),
+    updates: [
+      { w: 2, did: T('Sketched two versions of the page and asked three people where they would get stuck.', '画了两版页面，问了三个人会卡在哪里。'), q: T('Do people get stuck choosing a time, or paying?', '大家是卡在选时间，还是卡在付款？'),
+        answers: [{ ...P_('L', 'b', 'Lina'), text: T('Choosing a time. I wanted to see which evenings still had space.', '选时间。我想先看哪几个晚上还有位置。') }, { ...P_('A', 'w', 'Anna'), text: T('Paying felt fine. I wasn’t sure what I would actually make in the first class.', '付款没问题。我不确定第一节课到底会做什么。') }],
+        learned: T('Build the time picker first. Add one photo of what you make in class one.', '先做选时间。再加一张第一节课成品的照片。') },
+      { w: 1, did: T('Wrote down who it is for and what changes for them.', '写下了给谁用、对她们有什么改变。'), q: null, answers: [], learned: T('Start with people who have never tried pottery.', '先从完全没碰过陶艺的人开始。') },
+    ] },
+  { id: 'meals', by: P_('A', 'w', 'Anna'), title: T('A weekly meal planner for a family of five', '五口之家的每周菜单'), forWho: T('her own family, then friends with kids', '自己家，然后是有孩子的朋友'), week: 5, status: T('In progress', '进行中'),
+    updates: [
+      { w: 5, did: T('One screen: pick three dinners, get one shopping list. My sister used it on Sunday.', '一屏：选三顿晚饭，出一张购物清单。我妹妹周日用了。'), q: T('Would you rather plan on Sunday evening or on the way to the shop?', '你更想在周日晚上计划，还是去超市的路上计划？'),
+        answers: [{ ...P_('S', 'c', 'Sofia'), text: T('On the way. Sunday evening never happens for me.', '路上。我周日晚上从来不会坐下来计划。') }], learned: null },
+    ] },
+  { id: 'nurses', by: P_('S', 'c', 'Sofia'), title: T('An AI news digest for nurses', '给护士的 AI 新闻摘要'), forWho: T('nurses on her ward', '她病房的护士同事'), week: 6, status: T('In progress', '进行中'),
+    updates: [
+      { w: 6, did: T('Sent the third weekly digest to 14 colleagues. Two replied, one forwarded it.', '第三期周报发给了 14 位同事。两人回复，一人转发。'), q: T('What would make you open it on a night shift?', '什么能让你在夜班时打开它？'), answers: [], learned: null },
+    ] },
+  { id: 'reading', by: P_('L', 'b', 'Lina'), title: T('A reading tracker for her book club', '读书会的阅读记录'), forWho: T('her book club of nine', '她九个人的读书会'), week: 2, status: T('In progress', '进行中'),
+    updates: [
+      { w: 2, did: T('Made a shared page where everyone marks the chapter they reached.', '做了一个共享页面，每人标记读到的章节。'), q: T('Is it awkward if everyone can see how far you got?', '大家都能看到你读到哪，会不会尴尬？'),
+        answers: [{ ...P_('Y', '', 'Yue'), text: T('A little. Maybe show it only after the meeting?', '有一点。也许聚会后才显示？') }], learned: null },
+    ] },
+];
+const latest = p => p.updates[0];
+const feed = () => LIVE.map(p => ({ p, u: latest(p) })).sort((a, b) => (b.u.q ? 1 : 0) - (a.u.q ? 1 : 0));
+
 const GROUP = [
   { i: 'M', c: '', name: 'Mei (you)', p: T('A booking page for her pottery classes', '陶艺课的预约页面'), r: [4, 2, 0] },
   { i: 'A', c: 'w', name: 'Anna', p: T('A weekly meal planner for a family of five', '五口之家的每周菜单'), r: [6, 3, 1] },
@@ -384,6 +420,17 @@ const ringLegend = r => `<div class="rings-legend">
   <div><i style="background:var(--warm)"></i><span>${t(T('Learn · wrote what changed', 'Learn · 写下收获'))}</span><span class="tnum">${r.learn}/3</span></div>
   <div><i style="background:var(--blue)"></i><span>${t(T('Reach · a real reaction', 'Reach · 一次真实反馈'))}</span><span class="tnum">${r.reach}/1</span></div></div>`;
 
+function updateCard({ p, u }) {
+  return `<article class="card upd">
+    <div class="row" style="gap:10px;flex-wrap:nowrap"><span class="avatar ${p.by.c}">${p.by.i}</span><div style="min-width:0"><b>${esc(p.by.name)}</b> <span class="small dim">· ${esc(t(p.title))}</span><div class="mono dim">${t(T('Week', '第')) } ${u.w}${lang === 'zh' ? ' 周' : ''}</div></div></div>
+    <p>${esc(t(u.did))}</p>
+    ${u.q ? `<div class="qbox"><span class="kicker m">${t(T('This week’s question', '本周的问题'))}</span><p>${esc(t(u.q))}</p><span class="small dim">${u.answers.length} ${t(u.answers.length === 1 ? T('answer', '个回答') : T('answers', '个回答'))}</span></div>` : ''}
+    <div class="row" style="margin-top:auto">
+      <button class="btn sm" type="button" data-act="open" data-id="${p.id}">${u.q ? t(T('Answer', '回答')) : t(T('Open project', '打开项目'))}</button>
+      <button class="btn sm ghost" type="button" data-act="makeToo" data-id="${p.id}">${t(T('I want to make one too', '我也想做一个'))}</button>
+    </div></article>`;
+}
+
 function projCard(p) {
   const on = !!S.reacted[p.id];
   return `<article class="card proj">
@@ -395,7 +442,7 @@ function projCard(p) {
       <p class="q">${esc(t(p.q))}</p>
       <div class="foot">
         <div class="tags">${p.tags.slice(0, 2).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
-        <div class="react"><button type="button" data-act="react" data-id="${p.id}" aria-pressed="${on}">${t(T('Encourage', '鼓励'))} · ${p.n + (on ? 1 : 0)}</button></div>
+        <a class="small" href="https://womenailab.pages.dev/projects/" target="_blank" rel="noopener">${t(T('Read the story', '读完整故事'))} ↗</a>
       </div>
     </div></article>`;
 }
@@ -457,8 +504,8 @@ V.home = () => {
   </div>
 
   <section class="sec">
-    <div class="sec-top"><h2 class="h2">${t(T('New in the Lab', '实验室新动态'))}</h2><a href="#lab" class="small">${t(T('All projects', '全部项目'))} →</a></div>
-    <div class="grid g3">${PROJECTS.slice(0, 3).map(projCard).join('')}</div>
+    <div class="sec-top"><h2 class="h2">${t(T('This week in Projects', '本周的项目进展'))}</h2><a href="#projects" class="small">${t(T('All projects', '全部项目'))} →</a></div>
+    <div class="grid g3">${feed().slice(0, 3).map(updateCard).join('')}</div>
   </section>`;
 };
 
@@ -521,7 +568,7 @@ V.lesson = () => {
         <textarea id="ex1" rows="3">${t(T('For people in my neighbourhood who want to try pottery: book a first class in two taps. I will show Lina the booking screen.', '给附近想试试陶艺的人：两下就能约第一节课。我会给 Lina 看预约页面。'))}</textarea></label>
       <div class="row">
         <button class="btn" type="button" data-act="toGrove">${t(T('Make it today’s step in Grove', '设为 Grove 今天这一步'))}</button>
-        <button class="btn ghost" type="button" data-act="toLab">${t(T('Share to the Lab', '分享到实验室'))}</button>
+        <button class="btn ghost" type="button" data-act="toLab">${t(T('Post as this week’s update', '发成本周进展'))}</button>
       </div>
       <p class="small dim">${t(T('Nothing is shared unless you choose to share it.', '你不选择分享，就不会被分享。'))}</p></div>`;
   if (S.tab === 'talk') body = `<div style="display:grid;gap:18px">
@@ -546,62 +593,94 @@ V.lesson = () => {
       </div>
       <div class="card flat">
         <span class="kicker m">${t(T('Stuck?', '卡住了？'))}</span>
-        <p class="small muted">${t(T('Bring it to office hours, or post the part that is stuck in the Lab. Members answer each other first; hosts reply within two days.', '带到 office hours，或者把卡住的部分发到实验室。会员先互相回答，主理人两天内回复。'))}</p>
-        <a class="btn sm ghost" href="#cohort">${t(T('Office hours', 'Office hours'))}</a>
+        <p class="small muted">${t(T('Bring it to office hours, or post the part that is stuck in Projects. Members answer each other first; hosts reply within two days.', '带到 office hours，或者把卡住的部分发到项目里。会员先互相回答，主理人两天内回复。'))}</p>
+        <a class="btn sm ghost" href="#circle">${t(T('Office hours', 'Office hours'))}</a>
       </div>
     </aside>
   </div>`;
 };
 
-V.lab = () => {
-  const cats = ['All', 'Tools', 'Apps', 'Websites', 'Creative'];
-  const catL = { All: T('All', '全部'), Tools: T('Tools', '工具'), Apps: T('Apps', '应用'), Websites: T('Websites', '网站'), Creative: T('Creative', '创作') };
-  const list = [...S.posts, ...PROJECTS].filter(p => S.filter === 'All' || p.cat === S.filter);
+V.projects = () => {
+  const mine = LIVE.find(p => p.id === 'pottery');
   return `
   <div class="head">
-    <span class="eyebrow">${t(T('The Lab · build in public', '实验室 · 公开共创'))}</span>
+    <span class="eyebrow">${t(T('Projects · build in public', '项目 · 公开共创'))}</span>
     <h1 class="h1">${t(T('Real needs. <em>Real projects.</em>', '真实需求。<em>真实项目。</em>'))}</h1>
-    <p class="lede">${t(T('Share the messy middle, not only the finished thing. Every post ends with a question so others can help.', '分享做到一半的样子，不只是成品。每个帖子都以一个问题结尾，让别人能帮上忙。'))}</p>
+    <p class="lede">${t(T('A project takes weeks. Each week, post one update with the question you are testing, so others can help with exactly that.', '一个项目要做好几周。每周发一条进展，带上你这周在验证的问题，别人就能帮上具体的忙。'))}</p>
   </div>
   <section class="card hi">
-    <span class="kicker m">${t(T('Share what you tried this week', '分享你这周试了什么'))}</span>
-    <div class="grid g2">
-      <label class="f" for="pt">${t(T('What did you make or try?', '你做了或试了什么？'))}<input type="text" id="pt" value="${t(T('A booking page for my pottery classes', '我的陶艺课预约页面'))}"></label>
-      <label class="f" for="pc">${t(T('Kind of project', '项目类型'))}<select id="pc">${cats.slice(1).map(c => `<option value="${c}" ${c === 'Websites' ? 'selected' : ''}>${t(catL[c])}</option>`).join('')}</select></label>
-    </div>
-    <label class="f" for="pq">${t(T('One question for the Lab', '问实验室一个问题'))}<input type="text" id="pq" value="${t(T('Would you book from this screen, or is something missing?', '你会在这个页面上预约吗，还是缺了什么？'))}"></label>
-    <div class="row"><button class="btn" type="button" data-act="post">${t(T('Post to the Lab', '发到实验室'))}</button><span class="small dim">${t(T('Coming next: your Grove weekly review drafts this for you.', '下一步：Grove 的周回顾会帮你起草这一条。'))}</span></div>
+    <div class="row between"><span class="kicker m">${t(T('Post this week’s update', '发本周进展'))} · ${esc(t(mine.title))} · ${t(T('week', '第')) } ${mine.week}${lang === 'zh' ? ' 周' : ''}</span><span class="small dim">${t(T('Drafted from your Grove week', '根据你这周的 Grove 起草'))}</span></div>
+    <label class="f" for="pt">${t(T('What did you make or try this week?', '这周你做了或试了什么？'))}<textarea id="pt" rows="2">${t(T('Built the time picker: one screen with this week’s evenings and free seats. Sent it to Lina.', '做好了选时间：一屏显示本周哪几个晚上还有位置。发给了 Lina。'))}</textarea></label>
+    <label class="f" for="pq">${t(T('This week’s question (from Grove)', '本周的问题（来自 Grove）'))}<input type="text" id="pq" value="${esc(t(S.weekQ))}"></label>
+    <div class="row"><button class="btn" type="button" data-act="post">${t(T('Post update', '发布进展'))}</button><span class="small dim">${t(T('Only what you choose to post leaves your journal.', '只有你选择发布的内容会离开你的日记。'))}</span></div>
   </section>
   <section class="sec">
-    <div class="sec-top"><div class="filters" role="group" aria-label="Filter">${cats.map(c => `<button type="button" class="chip ${S.filter === c ? 'on' : ''}" data-act="filter" data-k="${c}">${t(catL[c])}</button>`).join('')}</div>
-    <a class="small" href="https://womenailab.pages.dev/projects/" target="_blank" rel="noopener">${t(T('Full project stories on womenailab.pages.dev', '完整项目故事见官网'))} ↗</a></div>
-    <div class="grid g3">${list.map(projCard).join('') || `<p class="muted">${t(T('Nothing here yet.', '这里还没有内容。'))}</p>`}</div>
+    <div class="sec-top"><h2 class="h2">${t(T('This week', '本周'))}</h2><span class="small dim">${t(T('Example members and projects', '示例会员和项目'))}</span></div>
+    <div class="grid g2">${feed().map(updateCard).join('')}</div>
+  </section>
+  <section class="sec">
+    <div class="sec-top"><h2 class="h2">${t(T('Finished: stories from the Lab', '已完成：Lab 里的项目故事'))}</h2><a class="small" href="https://womenailab.pages.dev/projects/" target="_blank" rel="noopener">${t(T('All stories on womenailab.pages.dev', '全部故事见官网'))} ↗</a></div>
+    <p class="small muted" style="margin-top:-8px">${t(T('When a project is done, its weekly updates become a story on our website.', '项目做完后，几周的进展会拼成一个故事，放上官网。'))}</p>
+    <div class="grid g3">${PROJECTS.slice(0, 3).map(projCard).join('')}</div>
   </section>`;
 };
 
-V.cohort = () => `
+V.project = () => {
+  const p = LIVE.find(x => x.id === S.pid) || LIVE[0];
+  const cur = p.updates.find(u => u.q);
+  return `
+  <div class="row small"><a href="#projects">← ${t(T('Projects', '项目'))}</a></div>
+  <div class="head" style="gap:10px">
+    <div class="row" style="gap:10px"><span class="avatar ${p.by.c}">${p.by.i}</span><span class="small muted">${esc(p.by.name)} · ${t(T('week', '第')) } ${p.week}${lang === 'zh' ? ' 周' : ''} · <span class="chip m">${t(p.status)}</span></span></div>
+    <h1 class="h2" style="font-size:2rem">${esc(t(p.title))}</h1>
+    <p class="muted">${t(T('For', '给')) } ${esc(t(p.forWho))}</p>
+  </div>
+  <div class="lesson">
+    <div style="display:grid;gap:22px;min-width:0">
+      ${cur ? `<section class="card pinned">
+        <span class="kicker m">${t(T('Current question · week', '现在的问题 · 第')) } ${cur.w}${lang === 'zh' ? ' 周' : ''}</span>
+        <p class="today-step">${esc(t(cur.q))}</p>
+        ${cur.answers.map(a => `<div class="comment"><span class="avatar ${a.c}">${a.i}</span><div><span class="meta"><b style="color:var(--ink)">${esc(a.name)}</b></span><p>${esc(t(a.text))}</p></div></div>`).join('')}
+        <label class="f" for="ans">${t(T('Your answer', '你的回答'))}<textarea id="ans" rows="2" placeholder="${t(T('Answer the question, from your own experience.', '从你自己的经验回答这个问题。'))}"></textarea></label>
+        <div class="row"><button class="btn sm" type="button" data-act="answer">${t(T('Post answer', '发布回答'))}</button><span class="small dim">${t(T('A real answer is a real reaction for the builder.', '一个真实的回答，就是给做的人一次真实反馈。'))}</span></div>
+      </section>` : ''}
+      <section class="sec">
+        <h2 class="h2">${t(T('Week by week', '一周一周'))}</h2>
+        <div class="weeks">${p.updates.map(u => `<div class="wk">
+          <span class="mono dim">${t(T('Week', '第')) } ${u.w}${lang === 'zh' ? ' 周' : ''}</span>
+          <p>${esc(t(u.did))}</p>
+          ${u.q ? `<div class="qbox"><p>${esc(t(u.q))}</p><span class="small dim">${u.answers.length} ${t(u.answers.length === 1 ? T('answer', '个回答') : T('answers', '个回答'))}</span></div>` : ''}
+          ${u.learned ? `<div class="decided"><span class="kicker">${t(T('What I decided', '我的决定'))}</span><br>${esc(t(u.learned))}</div>` : ''}
+        </div>`).join('')}</div>
+      </section>
+    </div>
+    <aside style="display:grid;gap:16px">
+      <div class="card"><span class="kicker">${t(T('Inspired?', '有启发？'))}</span><p class="small muted">${t(T('Start your own version. It becomes an idea in your Grove.', '做一个你自己的版本，它会变成你 Grove 里的一个想法。'))}</p><button class="btn sm" type="button" data-act="makeToo" data-id="${p.id}">${t(T('I want to make one too', '我也想做一个'))}</button></div>
+      <div class="card flat"><span class="kicker">${t(T('How this page grows', '这一页怎么长出来'))}</span><p class="small muted">${t(T('Each week in Grove you set one question. Your update carries it here; answers come back; your weekly review closes it with what you decided.', '每周你在 Grove 里定一个问题。进展把它带到这里，回答回来，周回顾时写下你的决定，这个问题就结案了。'))}</p></div>
+    </aside>
+  </div>`;
+};
+
+V.circle = () => `
   <div class="head">
-    <span class="eyebrow">${t(T('Cohort · 2027 Winter', '共创营 · 2027 冬季'))}</span>
+    <span class="eyebrow">${t(T('Circle', '圈子'))}</span>
     <h1 class="h1">${t(T('Small groups, <em>deeper trust</em>.', '小组，<em>更深的信任</em>。'))}</h1>
-    <p class="lede">${t(T('Bring something that matters. Eight weeks, five live sessions every other Sunday, up to 12 people, so everyone gets real airtime.', '带着一件对你重要的事来。八周，每两周一次周日共创，最多 12 人，每个人每次都能真正说上话。'))}</p>
-  </div>
-  <div class="grid g3">
-    <div class="card flat stat"><span class="kicker">${t(T('Group size', '人数'))}</span><b>≤ 12</b><span class="small muted">${t(T('Capped on purpose', '刻意设上限'))}</span></div>
-    <div class="card flat stat"><span class="kicker">${t(T('Live sessions', '直播共创'))}</span><b>5 × 90′</b><span class="small muted">${t(T('Sundays, online', '周日，线上'))}</span></div>
-    <div class="card flat stat"><span class="kicker">${t(T('Starts', '开始'))}</span><b>${t(T('Feb 2027', '2027 年 2 月'))}</b><span class="small muted">${t(T('Exact dates to be confirmed', '具体日期待定'))}</span></div>
+    <p class="lede">${t(T('Your cohort while it runs, and your circle after it ends.', 'Cohort 进行时是你的小组，结束后是你的圈子。'))}</p>
   </div>
   <section class="sec">
-    <h2 class="h2">${t(T('Five sessions', '五次共创'))}</h2>
-    <div class="timeline">${MODULES.map((m, i) => `<div class="tl ${i < 2 ? 'done' : ''}"><span class="mono dim">${t(T('Session', '第')) } ${i + 1}${lang === 'zh' ? ' 次' : ''}</span><b>${t(m.title)}</b><span>${i < 2 ? t(T('Replay in Learn', '回放在 Learn')) : t(T('Date TBC', '日期待定'))}</span></div>`).join('')}</div>
-  </section>
-  <section class="sec">
-    <div class="sec-top"><h2 class="h2">${t(T('Your group this week', '你的小组本周'))}</h2><span class="small dim">${t(T('Example group · rings come from each person’s Grove, only if they choose to share', '示例小组 · 圆环来自每个人的 Grove，仅在本人选择分享时显示'))}</span></div>
+    <div class="sec-top"><div><span class="kicker m">${t(T('2027 Winter Cohort · week 3 of 8', '2027 冬季 Cohort · 第 3/8 周'))}</span><h2 class="h2" style="margin-top:6px">${t(T('Your group this week', '你的小组本周'))}</h2></div><span class="small dim">${t(T('Example group · rings shown only if each person chooses to share', '示例小组 · 仅在本人选择分享时显示圆环'))}</span></div>
     <div class="members">${GROUP.map(g => `<div class="mem"><span class="avatar ${g.c}">${g.i}</span><div style="min-width:0"><b>${esc(g.name)}</b><p>${esc(t(g.p))}</p></div>${ringsSVG({ show: g.r[0], learn: g.r[1], reach: g.r[2] }, 40)}</div>`).join('')}</div>
   </section>
-  <div class="grid g2">
-    <section class="card"><span class="kicker">${t(T('Between sessions', '两次共创之间'))}</span><h2 class="h2">${t(T('Office hours', 'Office hours'))}</h2><p class="small muted">${t(T('Wednesdays, 30 minutes, drop in with the part that is stuck. Small group only.', '每周三 30 分钟，带着卡住的部分来。仅限小组成员。'))}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Book a slot', '预约时段'))}</button></div></section>
-    <section class="card"><span class="kicker">${t(T('Join the next cohort', '加入下一期'))}</span><h2 class="h2">${t(T('Applications are open', '正在接受申请'))}</h2><p class="small muted">${t(T('No technical background needed. You need something you actually want to move forward. Financial support is available.', '不需要技术背景，需要的是一件你真的想推进的事。有资助名额。'))}</p><div><a class="btn sm" href="https://womenailab.pages.dev/winter-2026/" target="_blank" rel="noopener">${t(T('Apply', '申请'))} ↗</a></div></section>
-  </div>`;
+  <section class="sec">
+    <h2 class="h2">${t(T('Cohort sessions', 'Cohort 共创课'))}</h2>
+    <div class="timeline">${MODULES.map((m, i) => `<div class="tl ${i < 2 ? 'done' : ''}"><span class="mono dim">${t(T('Session', '第')) } ${i + 1}${lang === 'zh' ? ' 次' : ''}</span><b>${t(m.title)}</b><span>${i < 2 ? t(T('Replay in Learn', '回放在 Learn')) : t(T('Date TBC', '日期待定'))}</span></div>`).join('')}</div>
+  </section>
+  <div class="grid g3">
+    <section class="card"><span class="kicker w">${t(T('Alumni · every two months', 'Alumni · 每两个月'))}</span><h2 class="h2">${t(T('Alumni gathering', 'Alumni 聚会'))}</h2><p class="small muted">${t(T('Everyone who finished a cohort. Bring what you built since; leave with one next step. Next date to be announced.', '所有完成过 Cohort 的人。带上你之后做的东西，带走下一步。下次日期待定。'))}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Remind me', '提醒我'))}</button></div></section>
+    <section class="card"><span class="kicker">${t(T('Between sessions', '两次共创之间'))}</span><h2 class="h2">${t(T('Office hours', 'Office hours'))}</h2><p class="small muted">${t(T('Weekly, 30 minutes. Drop in with the part that is stuck.', '每周 30 分钟。带着卡住的部分来。'))}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Book a slot', '预约时段'))}</button></div></section>
+    <section class="card"><span class="kicker">${t(T('Next cohort', '下一期'))}</span><h2 class="h2">${t(T('Bring a friend', '带一个朋友来'))}</h2><p class="small muted">${t(T('Applications and dates live on our website.', '申请和日期都在官网上。'))}</p><div><a class="btn sm" href="https://womenailab.pages.dev/winter-2026/" target="_blank" rel="noopener">${t(T('Apply', '申请'))} ↗</a></div></section>
+  </div>
+  <p class="small dim">${t(T('Free in-person meetups are open to everyone:', '线下免费 meetup 对所有人开放：'))} <a href="https://www.meetup.com/de-de/women-ai-lab/" target="_blank" rel="noopener">Meetup ↗</a></p>`;
 
 V.grove = () => `
   <div class="head">
@@ -619,7 +698,7 @@ V.grove = () => `
         <span class="kicker m">${t(T('How Grove connects to the Academy', 'Grove 和 Academy 怎么连'))}</span>
         <ul class="small muted" style="margin:0;padding-left:1.2em;display:grid;gap:6px">
           <li>${t(T('Any lesson exercise can become today’s step.', '任何一节课的练习都可以变成今天这一步。'))}</li>
-          <li>${t(T('Your weekly review can draft a Lab post. You decide whether to share it.', '每周回顾可以起草一条实验室帖子，分享与否由你决定。'))}</li>
+          <li>${t(T('Your weekly review drafts this week’s project update. You decide whether to post it.', '每周回顾会起草本周的项目进展，发不发由你决定。'))}</li>
           <li>${t(T('Cohort members can choose to show their rings to their group.', '共创营成员可以选择把圆环给小组看。'))}</li>
           <li>${t(T('Your journal stays on your phone. Grove has no server today.', '日记留在你的手机上。Grove 目前没有服务器。'))}</li>
         </ul>
@@ -644,7 +723,7 @@ V.join = () => `
   </div>
   <div class="grid g3">
     <section class="card tier"><span class="kicker">${t(T('Open', '开放'))}</span><span class="price">${t(T('Free', '免费'))}</span>
-      <ul>${[T('Browse and post in the Lab', '浏览并发帖到实验室'), T('Module 01 of the core path', '核心路径第 01 模块'), T('Free meetups and workshops', '免费 meetup 和工作坊'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <ul>${[T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Module 01 of the core path', '核心路径第 01 模块'), T('Free meetups and workshops', '免费 meetup 和工作坊'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
       <button class="btn ghost" type="button" data-act="join">${t(T('Create a free account', '免费注册'))}</button></section>
     <section class="card tier hi"><span class="kicker m">${t(T('Member', '会员'))}</span><span class="price">${t(T('Price to be tested', '价格待测试'))}</span>
       <ul>${[T('The full path and every skill clip', '完整路径和全部技能短课'), T('Live replays, cut into chapters', '直播回放，按章节剪辑'), T('Monthly Lab Call: build live, then share', '每月 Lab Call：现场 build 再分享'), T('Comments and feedback from hosts', '主理人评论和反馈')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
@@ -659,19 +738,20 @@ V.join = () => `
 
 /* ---------- render ---------- */
 const ROUTES = Object.keys(V);
-function route() { const h = location.hash.slice(1); return ROUTES.includes(h) ? h : 'home'; }
+const ALIAS = { lab: 'projects', cohort: 'circle' };
+function route() { let h = location.hash.slice(1); h = ALIAS[h] || h; return ROUTES.includes(h) ? h : 'home'; }
 
 function render() {
   const r = route();
   document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
   document.body.classList.toggle('zh', lang === 'zh');
-  const active = r === 'lesson' ? 'learn' : r;
+  const active = r === 'lesson' ? 'learn' : r === 'project' ? 'projects' : r;
   document.getElementById('nav').innerHTML = NAV.map(([k, l, s]) => `<a href="#${k}" ${k === active ? 'aria-current="page"' : ''}><span>${t(l)}</span><small>${t(s)}</small></a>`).join('');
   document.getElementById('railGrove').innerHTML = `${ringsSVG(S.rings, 56)}<div><strong>${t(T('This week', '本周'))}</strong><p>${t(T(`${S.rings.show}/7 days · ${S.rings.reach}/1 reach`, `打卡 ${S.rings.show}/7 · 反馈 ${S.rings.reach}/1`))}</p></div>`;
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.1.2</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.2.0</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
@@ -689,12 +769,16 @@ document.addEventListener('click', e => {
   else if (a === 'skill') { S.skill = b.dataset.k; render(); }
   else if (a === 'smaller') { S.step = T('Write the one-line offer and read it aloud once', '写下一句话介绍，自己读一遍'); render(); toast(t(T('Smaller step chosen. Still counts.', '换成了更小的一步，一样算数。'))); }
   else if (a === 'toGrove') { const v = document.getElementById('ex1').value.trim(); if (v) S.step = T(v, v); toast(t(T('Saved as today’s step. See Home.', '已设为今天这一步，回首页看看。'))); }
-  else if (a === 'toLab') { location.hash = '#lab'; }
+  else if (a === 'toLab') { location.hash = '#projects'; }
+  else if (a === 'open') { S.pid = b.dataset.id; location.hash = '#project'; if (route() === 'project') render(); }
+  else if (a === 'makeToo') { const p = LIVE.find(x => x.id === b.dataset.id); S.step = T('Sketch my own version of: ' + p.title.en, '画一个我自己的版本：' + p.title.zh); toast(t(T('Saved as an idea in your Grove.', '已存成你 Grove 里的一个想法。'))); render(); }
+  else if (a === 'answer') { const v = document.getElementById('ans').value.trim(); if (!v) return; const p = LIVE.find(x => x.id === S.pid); const cur = p.updates.find(u => u.q); cur.answers.push({ ...P_('M', '', 'Mei'), text: T(v, v) }); render(); toast(t(T('Answer posted (this prototype only).', '已发布回答（仅原型）。'))); }
   else if (a === 'post') {
-    const name = document.getElementById('pt').value.trim(), q = document.getElementById('pq').value.trim(), cat = document.getElementById('pc').value;
-    if (!name) { toast(t(T('Add a line about what you made first.', '先写一句你做了什么。'))); return; }
-    S.posts.unshift({ id: 'u' + Date.now(), name: T(name, name), cat, by: 'Mei', img: '', sum: T('Shared this week from the Academy.', '本周从 Academy 分享。'), q: T(q || '…', q || '…'), tags: [t(T('This week', '本周'))], n: 0 });
-    S.rings.reach = Math.max(S.rings.reach, 0); S.filter = 'All'; render(); toast(t(T('Posted to the Lab (this prototype only).', '已发到实验室（仅原型）。')));
+    const did = document.getElementById('pt').value.trim(), q = document.getElementById('pq').value.trim();
+    if (!did) { toast(t(T('Add a line about what you made first.', '先写一句你做了什么。'))); return; }
+    const p = LIVE.find(x => x.id === 'pottery');
+    if (latest(p).w < p.week) p.updates.unshift({ w: p.week, did: T(did, did), q: q ? T(q, q) : null, answers: [], learned: null });
+    render(); toast(t(T('Update posted (this prototype only).', '已发布进展（仅原型）。')));
   }
   else if (a === 'comment') { const v = document.getElementById('cm').value.trim(); if (!v) return; COMMENTS.push({ i: 'M', c: '', name: 'Mei', ago: T('just now', '刚刚'), text: T(v, v) }); render(); }
   else if (a === 'rsvp') toast(t(T('Seat saved (prototype).', '已预留（原型）。')));
