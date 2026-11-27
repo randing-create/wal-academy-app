@@ -299,6 +299,13 @@ body.zh .quote { font-weight: 500; font-size: 1.3rem; }
 .chip.w, .tier-mem { background: color-mix(in srgb, var(--gold) 32%, transparent); color: var(--warm); border-color: transparent; }
 .tier-kit { background: color-mix(in srgb, var(--peach) 38%, transparent); color: var(--warm); border-color: transparent; }
 .kits .card { display: grid; gap: 8px; align-content: start; }
+.fold { background: var(--bg-card); border: 1px solid var(--rule, #E2DACB); border-radius: 24px; padding: 22px 24px; }
+.fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold-hint { color: var(--mint); font-weight: 600; white-space: nowrap; }
+.fold-hint::after { content: " ▾"; } .fold[open] .fold-hint::after { content: " ▴"; }
+.fold[open] > summary { margin-bottom: 16px; }
+.fold > .path + p { margin-top: 12px; }
 button.chip { border: 1.5px solid transparent; }
 .path { border-radius: 24px; border-color: var(--rule); }
 .mod { background: var(--bg-card); border-top-color: var(--rule); }
@@ -362,6 +369,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 /* ---------- sample state (all example data) ---------- */
 const S = {
+  gmOpen: false,
   member: 'Mei',
   step: T('Send the one-line offer to Lina and ask what she would change', '把一句话介绍发给 Lina，问她会改哪里'),
   energy: 3,
@@ -653,8 +661,11 @@ V.learn = () => `
     <p class="small dim">${t(T('A small step on a low-energy day still counts.', '能量低的日子，走一小步也算数。'))}</p>
   </section>
 
-  <section class="sec">
-    <div class="sec-top"><div><span class="kicker">${t(T('Optional · when you want others to use it', '可选 · 想让别人也用的时候'))}</span><h2 class="h2" style="margin-top:6px">Growth Map</h2><p class="small muted" style="margin-top:4px">${t(T('Designing a digital product someone else can try: five steps, the same names and words as in Grove.', '设计一个别人能试用的数字产品：五步，和 Grove 里的名字、说法完全一样。'))}</p></div><a class="small" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open the Growth Map in Grove', '在 Grove 里打开 Growth Map'))} ↗</a></div>
+  <details class="sec fold" id="gm" ${S.gmOpen ? 'open' : ''}>
+    <summary>
+      <div><span class="kicker">${t(T('Optional · when you want others to use it', '可选 · 想让别人也用的时候'))}</span><h2 class="h2" style="margin-top:6px">Growth Map</h2><p class="small muted" style="margin-top:4px">${t(T('Designing a digital product someone else can try: five steps, the same names and words as in Grove.', '设计一个别人能试用的数字产品：五步，和 Grove 里的名字、说法完全一样。'))}</p></div>
+      <span class="fold-hint small">${S.gmOpen ? t(T('Hide the five steps', '收起五步')) : t(T('Show the five steps', '展开五步'))}</span>
+    </summary>
     <div class="path">${MODULES.map(m => `
       <div class="mod ${m.state}">
         <span class="n">${m.n}</span>
@@ -663,7 +674,8 @@ V.learn = () => `
           <p><span class="mono dim">${t(T('You leave with', '你会带走'))}</span> ${t(m.leave)}</p></div>
         <span class="chip">${t(T('Optional', '可选'))}</span>
       </div>`).join('')}</div>
-  </section>
+    <p class="small"><a href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open the Growth Map in Grove', '在 Grove 里打开 Growth Map'))} ↗</a> · <span class="dim">${t(T('Free, in Grove and here.', '免费，Grove 里和这里都能看。'))}</span></p>
+  </details>
 
   <section class="sec">
     <div class="sec-top">
@@ -872,13 +884,16 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.6.0</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.6.1</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
 let toastTimer;
 function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600); }
 
+document.addEventListener('toggle', e => {
+  if (e.target.id === 'gm') { S.gmOpen = e.target.open; const h = e.target.querySelector('.fold-hint'); if (h) h.textContent = t(S.gmOpen ? T('Hide the five steps', '收起五步') : T('Show the five steps', '展开五步')); }
+}, true);
 document.addEventListener('click', e => {
   const lb = e.target.closest('[data-lang]');
   if (lb) { lang = lb.dataset.lang; try { localStorage.setItem('wal-academy-lang', lang); } catch (err) {} render(); return; }
