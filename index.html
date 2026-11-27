@@ -725,45 +725,23 @@ V.circle = () => `
 
 V.grove = () => `
   <div class="head">
-    <span class="eyebrow">${t(T('Grove · the builder’s journal', 'Grove · 动手者的日志'))}</span>
-    <h1 class="h1">${t(T('Make the thing you keep <em>putting off</em>.', '把一件拖了很久的事<em>做出来</em>。'))}</h1>
-    <p class="lede">${t(T('One small step a day, one real reaction a week. For something you want to make, for work, family or money, that keeps slipping.', '每天一小步，每周一次真实的反应。给那件你想做成、却总是一拖再拖的事，可能是工作、家庭，也可能是钱的事。'))}</p>
+    <span class="eyebrow">Grove · ${t(T('the builder’s journal', '动手者的日志'))}</span>
+    <h1 class="h1">${t(T('Your week', '你的这一周'))}</h1>
+    <p class="lede">${t(T('Grove is the free journal on your phone. One small step a day, one real reaction a week.', 'Grove 是你手机上的免费日志。每天一小步，每周一次真实的反应。'))}</p>
   </div>
-  <div class="grid g-hero" style="align-items:start">
-    <div style="display:grid;gap:18px">
-      <span class="kicker">${t(T('Each day, a few minutes', '每天几分钟'))}</span>
-      <div class="three">
-        ${[[T('Check in', '开工'), T('How much energy do you have? Grove sizes one step to fit. On a low day, five minutes counts, and so does choosing to rest.', '今天有多少能量？Grove 按你的能量定一小步。能量低的日子，五分钟也算，选择休息也算。'), 'var(--mint)'], [T('Start your step', '开始这一步'), T('Add ten more minutes, or wrap up.', '想继续就再加 10 分钟，不想就收工。'), 'var(--warm)'], [T('Wrap up', '收工'), T('One line: what happened, and did someone react?', '写一句：发生了什么？有没有人给你反应？'), 'var(--blue)']].map(([h, p, c]) => `<div class="card" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${c}"></span><b>${t(h)}</b><p class="small muted">${t(p)}</p></div>`).join('')}
-      </div>
-      <div class="card flat">
-        <span class="kicker">${t(T('Each week, three rings', '每周三个圈'))}</span>
-        ${ringLegend(S.rings)}
-        <p class="small muted">${t(T('Show up: a day you checked in, to work or to rest. Learn: you wrapped up and wrote what happened. Reach: one reaction from someone else, a reply, a question, even a no.', 'Show up：你打开 Grove 的日子，不管是做事还是休息。Learn：你收工时写下了发生的事。Reach：别人给你的一次反应，一句回复、一个问题，哪怕是一句“不”。'))}</p>
-      </div>
-      <div class="grid g2">
-        <div class="card"><span class="kicker m">${t(T('Share your progress', '把进展拿出来'))}</span><p class="small muted">${t(T('After a few days, Grove turns your notes into a short update and a few slides, using your own AI, so you can show people and ask for one reaction.', '记了几天之后，Grove 会借你自己的 AI，把记录整理成一段简短的进展和几页幻灯片，让你拿去给人看，换一次反应。'))}</p></div>
-        <div class="card"><span class="kicker m">${t(T('Stuck?', '卡住了？'))}</span><p class="small muted">${t(T('The Growth Map suggests a next step. It is optional, and uses the same five steps as the Academy’s Growth Map path.', 'Growth Map 会给你一个下一步的建议。用不用随你，它和 Academy 里 Growth Map 那条路是同样的五步。'))}</p></div>
-      </div>
-      <div class="card flat">
-        <span class="kicker">${t(T('Grove and the Academy', 'Grove 和 Academy'))}</span>
-        <ul class="small muted" style="margin:0;padding-left:1.2em;display:grid;gap:6px">
-          <li>${t(T('Today: Grove is free and works on its own. In the Academy, you use it between sessions.', '现在：Grove 免费，可以单独用。在 Academy 里，你在两次课之间用它。'))}</li>
-          <li>${t(T('Share your progress in Grove, then paste the update into Projects as this week’s update.', '在 Grove 里点“把进展拿出来”，再把生成的进展贴到“项目”，作为本周进展。'))}</li>
-          <li>${t(T('Later, if you switch it on: your ring counts show in your Circle. Your notes stay on your phone.', '以后，如果你自己打开：圈的计数会出现在你的 Circle 里。你的笔记仍然留在手机上。'))}</li>
-        </ul>
-      </div>
-      <p class="small muted">${t(T('Private by default: what you write stays on your phone. Grove sends us anonymous weekly counts (no names, no notes); switch that off in Settings.', '你的东西留在你这里：你写的内容只存在你的手机上。Grove 会发给我们匿名的每周计数，没有名字，也没有笔记内容，可以在设置里关掉。'))}</p>
-      <div class="row"><a class="btn" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open Grove', '打开 Grove'))} ↗</a><span class="small dim">${t(T('Free. Add it to your phone’s home screen.', '免费。加到手机主屏幕。'))}</span></div>
-    </div>
-    <div class="phone" aria-label="Grove on a phone">
-      <div class="pl">Grove · ${t(T('Today', '今天'))}</div>
-      <h4>${t(T('Today’s step', '今天这一步'))}</h4>
-      <div class="pcard">${esc(t(S.step))}</div>
-      <div class="pcard"><div class="pl" style="margin-bottom:4px">${t(T('Energy', '能量'))}</div>${S.energy}/5 · ${t(T('about 25 minutes', '大约 25 分钟'))}</div>
-      <div style="display:flex;justify-content:center">${ringsSVG(S.rings, 110).replace(/var\(--rule\)/g, '#e2dacb').replace('var(--mint)', '#3f9e6e').replace('var(--warm)', '#d7a86e').replace('var(--blue)', '#6f9fcf')}</div>
-      <div class="pbtn">${t(T('Start my step', '开始这一步'))}</div>
-    </div>
-  </div>`;
+  <div class="grid g2" style="align-items:stretch">
+    <section class="card hi">
+      <span class="kicker m">${t(T('Today’s step', '今天这一步'))}</span>
+      <p class="today-step">${esc(t(S.step))}</p>
+      <p class="small muted">${t(T('Low energy? A smaller step still counts.', '能量低？走一小步也算数。'))}</p>
+      <div class="row" style="margin-top:auto"><a class="btn" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open Grove', '打开 Grove'))} ↗</a></div>
+    </section>
+    <section class="card">
+      <span class="kicker">${t(T('This week', '本周'))}</span>
+      <div class="row" style="gap:18px;flex-wrap:nowrap">${ringsSVG(S.rings, 104)}<div style="flex:1;min-width:0">${ringLegend(S.rings)}</div></div>
+    </section>
+  </div>
+  <p class="small dim">${t(T('What you write in Grove stays on your phone.', '你在 Grove 里写的内容只留在你的手机上。'))}</p>`;
 
 V.join = () => `
   <div class="head">
@@ -801,7 +779,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.2</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.3</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
