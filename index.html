@@ -645,9 +645,14 @@ V.projects = () => {
     <p class="lede">${t(T('A project takes weeks. Each week, post one update with the question you are testing, so others can help with exactly that.', '一个项目要做好几周。每周发一条进展，带上你这周在验证的问题，别人就能帮上具体的忙。'))}</p>
   </div>
   <section class="card hi">
-    <div class="row between"><span class="kicker m">${t(T('Post this week’s update', '发本周进展'))} · ${esc(t(mine.title))} · ${t(T('week', '第')) } ${mine.week}${lang === 'zh' ? ' 周' : ''}</span><span class="small dim">${t(T('Drafted from your Grove week', '根据你这周的 Grove 起草'))}</span></div>
-    <label class="f" for="pt">${t(T('What did you make or try this week?', '这周你做了或试了什么？'))}<textarea id="pt" rows="2">${t(T('Built the time picker: one screen with this week’s evenings and free seats. Sent it to Lina.', '做好了选时间：一屏显示本周哪几个晚上还有位置。发给了 Lina。'))}</textarea></label>
-    <label class="f" for="pq">${t(T('This week’s question (from Grove)', '本周的问题（来自 Grove）'))}<input type="text" id="pq" value="${esc(t(S.weekQ))}"></label>
+    <div class="row between"><span class="kicker m">${t(T('Post this week’s update', '发本周进展'))} · ${esc(t(mine.title))} · ${t(T('week', '第')) } ${mine.week}${lang === 'zh' ? ' 周' : ''}</span><a class="small" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open Grove', '打开 Grove'))} ↗</a></div>
+    <ol class="small muted" style="margin:0;padding-left:1.3em;display:grid;gap:2px">
+      <li>${t(T('In Grove, tap “Share your progress”.', '在 Grove 里点“Share your progress”（把进展拿出来）。'))}</li>
+      <li>${t(T('Paste the prompt into your own AI. It writes a short update from your notes.', '把复制的 prompt 贴进你自己的 AI，它会根据你的记录写一段简短的进展。'))}</li>
+      <li>${t(T('Paste the update here, keep what you want, and add this week’s question.', '把进展贴到这里，留下你想留的，再加上本周的问题。'))}</li>
+    </ol>
+    <label class="f" for="pt">${t(T('Your update (paste from Grove, or write it here)', '你的进展（从 Grove 粘贴，或者直接写）'))}<textarea id="pt" rows="3">${t(T('Built the time picker: one screen with this week’s evenings and free seats. Sent it to Lina.', '做好了选时间：一屏显示本周哪几个晚上还有位置。发给了 Lina。'))}</textarea></label>
+    <label class="f" for="pq">${t(T('This week’s question (the one in Grove’s This Week)', '本周的问题（就是 Grove 本周里的那个）'))}<input type="text" id="pq" value="${esc(t(S.weekQ))}"></label>
     <div class="row"><button class="btn" type="button" data-act="post">${t(T('Post update', '发布进展'))}</button><span class="small dim">${t(T('Only what you choose to post leaves your journal.', '只有你选择发布的内容会离开你的日记。'))}</span></div>
   </section>
   <section class="sec">
@@ -743,7 +748,7 @@ V.grove = () => `
         <span class="kicker">${t(T('Grove and the Academy', 'Grove 和 Academy'))}</span>
         <ul class="small muted" style="margin:0;padding-left:1.2em;display:grid;gap:6px">
           <li>${t(T('Today: Grove is free and works on its own. In the Academy, you use it between sessions.', '现在：Grove 免费，可以单独用。在 Academy 里，你在两次课之间用它。'))}</li>
-          <li>${t(T('Next: post the update from Share your progress as this week’s project update.', '下一步：把“把进展拿出来”生成的进展，发成本周的项目进展。'))}</li>
+          <li>${t(T('Share your progress in Grove, then paste the update into Projects as this week’s update.', '在 Grove 里点“把进展拿出来”，再把生成的进展贴到“项目”，作为本周进展。'))}</li>
           <li>${t(T('Later, if you switch it on: your ring counts show in your Circle. Your notes stay on your phone.', '以后，如果你自己打开：圈的计数会出现在你的 Circle 里。你的笔记仍然留在手机上。'))}</li>
         </ul>
       </div>
@@ -796,7 +801,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.1</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.2</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
