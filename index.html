@@ -2,33 +2,32 @@
 <title>WoMen AI Lab Academy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500&display=swap">
 <style>
 /* Layout: app shell: fixed left rail (brand, nav, Grove mini-rings) + one scrolling workspace; rail becomes a top bar under 900px.
-   Palette and type follow the WoMen AI Lab site (docs/DESIGN_SYSTEM.md): charcoal ground, cream ink, mint accent. */
+   Look and feel follow Grove (randing-create/grove styles.css): warm ground, white rounded cards, Instrument Serif headings,
+   Instrument Sans text, deep green buttons, rings in green, gold and lilac. Light by default; dark is a switch, as in Grove. */
 :root {
-  --bg: #1c1d1c; --bg-raised: #232423; --bg-card: #292a28;
-  --ink: #efe7d9; --ink-mute: rgba(239,231,217,.68); --ink-dim: rgba(239,231,217,.46);
-  --rule: rgba(239,231,217,.14); --rule-soft: rgba(239,231,217,.08);
-  --mint: #5fc8a5; --mint-soft: #9ddbc8; --mint-glow: rgba(108,201,153,.14); --on-mint: #102019;
-  --warm: #d7a86e; --blue: #93b7df; --charcoal-soft: #2b2c29; --cream: #f1ece3;
-  --display: "Inter", "Noto Sans SC", system-ui, sans-serif;
-  --cn: "Noto Sans SC", "Inter", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  color-scheme: dark;
+  --bg: #F7F3EC; --bg-raised: #EFE9DE; --bg-card: #FFFFFF;
+  --ink: #1F2420; --ink-mute: #5B625A; --ink-dim: #7C8279;
+  --rule: #E2DACB; --rule-soft: #ECE5D9; --line-strong: #A9A191;
+  --mint: #244B3F; --mint-soft: #9DCFA3; --mint-glow: rgba(157,207,163,.22); --on-mint: #F7F3EC;
+  --warm: #A25B12; --blue: #9CC4E4; --cream: #F7F3EC; --charcoal-soft: #EFE9DE;
+  --green: #9DCFA3; --gold: #EBC25A; --lilac: #C9B8F0; --peach: #F4B58C; --lime: #D9E76C;
+  --tint: #E6F0DF;
+  --display: "Instrument Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  --cn: "Noto Sans SC", "Instrument Sans", system-ui, sans-serif;
+  --mono: "Instrument Sans", "Noto Sans SC", system-ui, sans-serif;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
-  --bg: #f1ece3; --bg-raised: #e9e2d6; --bg-card: #fbf8f2;
-  --ink: #1d1f20; --ink-mute: rgba(29,31,32,.7); --ink-dim: rgba(29,31,32,.5);
-  --rule: rgba(29,31,32,.16); --rule-soft: rgba(29,31,32,.08);
-  --mint: #2f8f6f; --mint-soft: #3f9e6e; --mint-glow: rgba(47,143,111,.12); --on-mint: #f7f3ec;
-  --warm: #a8732f; --blue: #3f6f9f; --charcoal-soft: #2b2c29; color-scheme: light; } }
-:root[data-theme="light"] {
-  --bg: #f1ece3; --bg-raised: #e9e2d6; --bg-card: #fbf8f2;
-  --ink: #1d1f20; --ink-mute: rgba(29,31,32,.7); --ink-dim: rgba(29,31,32,.5);
-  --rule: rgba(29,31,32,.16); --rule-soft: rgba(29,31,32,.08);
-  --mint: #2f8f6f; --mint-soft: #3f9e6e; --mint-glow: rgba(47,143,111,.12); --on-mint: #f7f3ec;
-  --warm: #a8732f; --blue: #3f6f9f; --charcoal-soft: #2b2c29; color-scheme: light; }
+:root[data-theme="dark"] {
+  --bg: #121412; --bg-raised: #191B19; --bg-card: #1D201D;
+  --ink: #F2EFE6; --ink-mute: #A9ADA2; --ink-dim: #8B9086;
+  --rule: #2F332F; --rule-soft: #262926; --line-strong: #6F756D;
+  --mint: #F2EFE6; --mint-soft: #9DCFA3; --mint-glow: rgba(157,207,163,.12); --on-mint: #121412;
+  --warm: #EBC25A; --tint: #1F2A20; color-scheme: dark;
+}
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -262,6 +261,73 @@ label.f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; colo
   .mod > :last-child { grid-column: 2; justify-self: start; }
   .wrap { gap: 28px; }
 }
+
+/* ---------- Grove skin: overrides on top of the layout rules above ---------- */
+body { background: radial-gradient(1100px 520px at 75% -12%, var(--tint) 0%, transparent 62%), var(--bg); font-size: 17px; line-height: 1.5; }
+.strip i:nth-child(1) { background: var(--green); } .strip i:nth-child(2) { background: var(--gold); }
+.strip i:nth-child(3) { background: var(--lilac); } .strip i:nth-child(4) { background: var(--peach); }
+.rail { border-right-color: var(--rule); }
+.brand b { font-weight: 600; letter-spacing: .01em; }
+.brand b em { color: inherit; }
+.brand span, .nav a small, .eyebrow, .kicker, .mono, .label, .proto, .tl .mono { font-family: var(--display); letter-spacing: .09em; font-weight: 500; }
+.eyebrow, .kicker { font-size: 12.5px; color: var(--ink-mute); }
+.kicker.m { color: var(--mint); } .kicker.w { color: var(--warm); }
+.nav a { border-radius: 14px; padding: 10px 12px; }
+.nav a[aria-current="page"] { background: var(--bg-card); box-shadow: 0 1px 0 var(--rule); color: var(--ink); font-weight: 600; }
+.rail-grove { border-radius: 20px; background: var(--bg-card); border-color: var(--rule); }
+.h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.05; font-size: clamp(2.5rem, 4.8vw, 3.8rem); }
+body.zh .h1 { font-weight: 500; line-height: 1.2; letter-spacing: 0; font-size: clamp(2.1rem, 4vw, 3rem); }
+.h1 em { font-style: italic; color: var(--mint); }
+body.zh .h1 em { font-style: normal; }
+.h2 { font-family: var(--serif); font-weight: 400; font-size: 1.85rem; letter-spacing: -.005em; line-height: 1.15; }
+body.zh .h2 { font-weight: 500; font-size: 1.55rem; }
+.today-step { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.2; letter-spacing: 0; }
+body.zh .today-step { font-weight: 500; font-size: 1.35rem; }
+.quote { font-family: var(--serif); font-size: 1.65rem; line-height: 1.25; border-left-color: var(--green); }
+body.zh .quote { font-weight: 500; font-size: 1.3rem; }
+.lede { color: var(--ink-mute); }
+.card { border-radius: 24px; border-color: var(--rule); background: var(--bg-card); }
+.card.flat { background: transparent; border-color: var(--rule); }
+.card.hi, .pinned { background: linear-gradient(160deg, var(--tint) 0%, var(--bg-card) 72%); border-color: color-mix(in srgb, var(--green) 55%, var(--rule)); }
+.btn { min-height: 48px; padding: 0 24px; font-size: 15.5px; font-weight: 600; }
+.btn:hover { filter: none; opacity: .92; }
+.btn.sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); font-weight: 500; }
+.chip { background: var(--bg-raised); border-color: transparent; color: var(--ink-mute); }
+.chip.on { background: var(--mint); color: var(--on-mint); border-color: var(--mint); }
+.chip.m, .tier-free { background: color-mix(in srgb, var(--green) 30%, transparent); color: var(--mint); border-color: transparent; }
+.chip.w, .tier-mem { background: color-mix(in srgb, var(--gold) 32%, transparent); color: var(--warm); border-color: transparent; }
+button.chip { border: 1.5px solid transparent; }
+.path { border-radius: 24px; border-color: var(--rule); }
+.mod { background: var(--bg-card); border-top-color: var(--rule); }
+.mod.now { background: linear-gradient(90deg, var(--tint), var(--bg-card) 70%); }
+.mod.done .n { color: var(--mint); }
+.clip .frame, .player { border-radius: 20px; border-color: var(--rule); background: radial-gradient(120% 90% at 20% 10%, var(--tint), transparent 60%), var(--bg-raised); }
+.play { background: var(--bg-card); border-color: var(--rule); }
+.dur { background: var(--ink); color: var(--bg); }
+.proj, .upd { border-radius: 24px; }
+.proj .thumb { background: var(--bg-raised); border-bottom-color: var(--rule); }
+.proj .q, .qbox { border-left-color: var(--green); }
+.zone { border-radius: 24px; border-color: var(--rule); background: color-mix(in srgb, var(--bg-card) 55%, transparent); }
+.proto { border-radius: 16px; border-color: var(--rule); color: var(--ink-dim); }
+.proto b { color: var(--warm); }
+textarea, input[type="text"], select { background: var(--bg-card); border: 1.5px solid var(--rule); border-radius: 16px; padding: 12px 14px; }
+textarea:focus, input[type="text"]:focus, select:focus { border-color: var(--mint); }
+.tabs { border-bottom-color: var(--rule); }
+.tabs button[aria-selected="true"] { border-bottom-color: var(--mint); }
+.mem { border-radius: 20px; border-color: var(--rule); background: var(--bg-card); }
+.tl { border-top-color: var(--rule); } .tl.done { border-top-color: var(--green); }
+.wk::before { border-color: var(--green); background: var(--bg); }
+.decided { background: var(--bg-raised); border-radius: 14px; }
+.avatar { background: var(--green); color: #1F2420; } .avatar.w { background: var(--gold); } .avatar.b { background: var(--blue); } .avatar.c { background: var(--lilac); color: #1F2420; }
+.date { border-radius: 16px; border-color: var(--rule); background: var(--bg-card); }
+.date span { color: var(--warm); }
+.bar { background: var(--bg-raised); } .bar i { background: var(--green); }
+.lang { border-color: var(--rule); background: var(--bg-card); }
+.lang button[aria-pressed="true"] { background: var(--mint); color: var(--on-mint); }
+.toast { background: var(--ink); color: var(--bg); border-radius: 999px; }
+.tick.on { background: var(--green); border-color: var(--green); }
+.outline a.cur, .nav a:hover { background: var(--bg-card); }
 </style>
 
 <div class="shell">
@@ -432,19 +498,19 @@ const COMMENTS = [
 
 /* ---------- small pieces ---------- */
 function ringsSVG(r, size = 120) {
-  const defs = [['show', 7, 'var(--mint)', 52], ['learn', 3, 'var(--warm)', 38], ['reach', 1, 'var(--blue)', 24]];
+  const defs = [['show', 7, 'var(--green)', 50], ['learn', 3, 'var(--gold)', 37], ['reach', 1, 'var(--lilac)', 24]];
   let s = `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Show up ${r.show} of 7, Learn ${r.learn} of 3, Reach ${r.reach} of 1">`;
   for (const [k, max, col, rad] of defs) {
     const c = 2 * Math.PI * rad, f = Math.min(r[k] / max, 1);
-    s += `<circle cx="60" cy="60" r="${rad}" fill="none" stroke="var(--rule)" stroke-width="9"/>`;
-    s += `<circle cx="60" cy="60" r="${rad}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/>`;
+    s += `<circle cx="60" cy="60" r="${rad}" fill="none" stroke="var(--rule)" stroke-width="10"/>`;
+    s += `<circle cx="60" cy="60" r="${rad}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/>`;
   }
   return s + '</svg>';
 }
 const ringLegend = r => `<div class="rings-legend">
-  <div><i style="background:var(--mint)"></i><span>${t(T('Show up · checked in', 'Show up · 打卡'))}</span><span class="tnum">${r.show}/7</span></div>
-  <div><i style="background:var(--warm)"></i><span>${t(T('Learn · wrapped up with a line', 'Learn · 收工写了一句'))}</span><span class="tnum">${r.learn}/3</span></div>
-  <div><i style="background:var(--blue)"></i><span>${t(T('Reach · a reaction from someone else', 'Reach · 别人的一次反应'))}</span><span class="tnum">${r.reach}/1</span></div></div>`;
+  <div><i style="background:var(--green)"></i><span>${t(T('Show up · checked in', 'Show up · 打卡'))}</span><span class="tnum">${r.show}/7</span></div>
+  <div><i style="background:var(--gold)"></i><span>${t(T('Learn · wrapped up with a line', 'Learn · 收工写了一句'))}</span><span class="tnum">${r.learn}/3</span></div>
+  <div><i style="background:var(--lilac)"></i><span>${t(T('Reach · a reaction from someone else', 'Reach · 别人的一次反应'))}</span><span class="tnum">${r.reach}/1</span></div></div>`;
 
 function updateCard({ p, u }) {
   return `<article class="card upd">
@@ -737,7 +803,7 @@ V.grove = () => `
   <div class="grid g-hero" style="align-items:center">
     <div style="display:grid;gap:18px">
       <div class="three">
-        ${[[T('Check in', '开工'), T('How much energy do you have? Grove sizes today’s step to fit. On a low day, five minutes counts.', '今天有多少能量？Grove 按你的能量定今天这一步。能量低的日子，五分钟也算。'), 'var(--mint)'], [T('Start your step', '开始这一步'), T('A timer runs while you work. When it ends, take a short rest or add ten more minutes.', '做事时有计时器。时间到了，可以休息一下，也可以再做 10 分钟。'), 'var(--warm)'], [T('Wrap up', '收工'), T('One line: what happened, and did someone react?', '写一句：发生了什么？有没有人给你反应？'), 'var(--blue)']].map(([h, p, c]) => `<div class="card" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${c}"></span><b>${t(h)}</b><p class="small muted">${t(p)}</p></div>`).join('')}
+        ${[[T('Check in', '开工'), T('How much energy do you have? Grove sizes today’s step to fit. On a low day, five minutes counts.', '今天有多少能量？Grove 按你的能量定今天这一步。能量低的日子，五分钟也算。'), 'var(--green)'], [T('Start your step', '开始这一步'), T('A timer runs while you work. When it ends, take a short rest or add ten more minutes.', '做事时有计时器。时间到了，可以休息一下，也可以再做 10 分钟。'), 'var(--gold)'], [T('Wrap up', '收工'), T('One line: what happened, and did someone react?', '写一句：发生了什么？有没有人给你反应？'), 'var(--lilac)']].map(([h, p, c]) => `<div class="card" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${c}"></span><b>${t(h)}</b><p class="small muted">${t(p)}</p></div>`).join('')}
       </div>
       <p class="quote">${t(T('Each week, aim for one reaction from someone else: a reply, a question, even a no. That is Reach. “Share your progress” turns your notes into a short update you can show people.', '每周争取一次来自别人的反应：一句回复、一个问题，哪怕是一句“不”。这就是 Reach。“Share your progress”会把你的记录整理成一段简短的进展，方便你拿去给人看。'))}</p>
       <div class="card flat">
@@ -789,7 +855,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.6</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.5.0</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
