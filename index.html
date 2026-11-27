@@ -215,8 +215,9 @@ label.f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; colo
 .phone { width: 280px; max-width: 100%; aspect-ratio: 9 / 19.5; margin: 0 auto; border-radius: 48px; border: 10px solid #1b1c1b; background: #f7f3ec; color: #1f2420; padding: 54px 18px 24px; display: flex; flex-direction: column; gap: 14px; position: relative; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); font-family: "Inter", system-ui, sans-serif; overflow: hidden; }
 .phone::before { content: ""; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 84px; height: 24px; border-radius: 999px; background: #1b1c1b; }
 .phone .pbtn-wrap { margin-top: auto; }
-.phone.shot { padding: 0; gap: 0; }
-.phone.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.phone.shot { padding: 0; gap: 0; border: 0; border-radius: 28px; aspect-ratio: auto; box-shadow: 0 24px 48px -24px rgba(0,0,0,.45); }
+.phone.shot::before { display: none; }
+.phone.shot img { width: 100%; height: auto; display: block; }
 .phone .pl { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #5b625a; font-weight: 500; }
 .phone h4 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1.15; }
 .phone .pbtn { min-height: 46px; border-radius: 999px; background: #244b3f; color: #f7f3ec; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
@@ -731,20 +732,20 @@ V.grove = () => `
   <div class="head">
     <span class="eyebrow">${t(T('Grove · the builder’s journal', 'Grove · 动手者的日志'))}</span>
     <h1 class="h1">${t(T('Make the thing you keep <em>putting off</em>.', '把一件拖了很久的事<em>做出来</em>。'))}</h1>
-    <p class="lede">${t(T('One small step a day, one real reaction a week.', '每天一小步，每周一次真实的反应。'))}</p>
+    <p class="lede">${t(T('One small step a day, one real reaction a week. A free journal on your phone, for the thing you want to make.', '每天一小步，每周一次真实的反应。一本手机上的免费日志，陪你把想做的事做出来。'))}</p>
   </div>
   <div class="grid g-hero" style="align-items:center">
     <div style="display:grid;gap:18px">
       <div class="three">
-        ${[[T('Check in', '开工'), T('Grove sizes today’s step to your energy.', 'Grove 按你今天的能量定一小步。'), 'var(--mint)'], [T('Start your step', '开始这一步'), T('Ten more minutes, or wrap up.', '再做 10 分钟，或者收工。'), 'var(--warm)'], [T('Wrap up', '收工'), T('What happened? Did someone react?', '发生了什么？有人给你反应吗？'), 'var(--blue)']].map(([h, p, c]) => `<div class="card" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${c}"></span><b>${t(h)}</b><p class="small muted">${t(p)}</p></div>`).join('')}
+        ${[[T('Check in', '开工'), T('How much energy do you have? Grove sizes today’s step to fit. On a low day, five minutes counts.', '今天有多少能量？Grove 按你的能量定今天这一步。能量低的日子，五分钟也算。'), 'var(--mint)'], [T('Start your step', '开始这一步'), T('A timer runs while you work. When it ends, take a short rest or add ten more minutes.', '做事时有计时器。时间到了，可以休息一下，也可以再做 10 分钟。'), 'var(--warm)'], [T('Wrap up', '收工'), T('One line: what happened, and did someone react?', '写一句：发生了什么？有没有人给你反应？'), 'var(--blue)']].map(([h, p, c]) => `<div class="card" style="gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:${c}"></span><b>${t(h)}</b><p class="small muted">${t(p)}</p></div>`).join('')}
       </div>
-      <p class="quote">${t(T('Reach: one reaction from someone else, even a no.', 'Reach：别人给你的一次反应，哪怕是一句“不”。'))}</p>
+      <p class="quote">${t(T('Each week, aim for one reaction from someone else: a reply, a question, even a no. That is Reach. “Share your progress” turns your notes into a short update you can show people.', '每周争取一次来自别人的反应：一句回复、一个问题，哪怕是一句“不”。这就是 Reach。“Share your progress”会把你的记录整理成一段简短的进展，方便你拿去给人看。'))}</p>
       <div class="card flat">
         <span class="kicker m">${t(T('With the Academy', '和 Academy 一起用'))}</span>
         <ul class="small muted" style="margin:0;padding-left:1.2em;display:grid;gap:6px">
-          <li>${t(T('Paste your weekly update from Grove into Projects.', '把 Grove 写好的每周进展贴到“项目”。'))}</li>
-          <li>${t(T('Stuck? Grove’s Growth Map has the same five steps.', '卡住了？Grove 里的 Growth Map 是同样的五步。'))}</li>
-          <li>${t(T('Your notes stay on your phone.', '你的笔记留在你的手机上。'))}</li>
+          <li>${t(T('Paste the update from “Share your progress” into Projects as this week’s update.', '把“Share your progress”生成的进展贴到“项目”，作为本周进展。'))}</li>
+          <li>${t(T('Stuck, or want others to use what you made? Grove’s Growth Map has the same five steps as the Academy’s Growth Map path.', '卡住了，或者想让别人也用你做的东西？Grove 里的 Growth Map 和 Academy 的 Growth Map 那条路是同样的五步。'))}</li>
+          <li>${t(T('Your notes stay on your phone. Grove sends us anonymous weekly counts (no names, no notes); you can switch that off in Settings.', '你的笔记留在你的手机上。Grove 会发给我们匿名的每周计数，没有名字也没有笔记内容，可以在设置里关掉。'))}</li>
         </ul>
       </div>
       <div class="row"><a class="btn" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open Grove', '打开 Grove'))} ↗</a><span class="small dim">${t(T('Free. Add it to your home screen.', '免费，可加到主屏幕。'))}</span></div>
@@ -788,7 +789,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.5</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.6</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
