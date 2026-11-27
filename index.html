@@ -311,15 +311,15 @@ const NAV = [
 ];
 
 const MODULES = [
-  { n: '01', key: 'seed', name: T('Seed', '种子'), title: T('Choose what matters', '选一件重要的事'),
+  { n: '01', key: 'seed', name: T('Seed', '种子'), title: T('Choose what matters', '选择重要的事'),
     when: T('You are unsure why this is worth building, or you keep switching ideas.', '你不确定它为什么值得做，或者总在换想法。'),
-    leave: T('Why it matters to you, who gets stuck and when, and what would be better for them.', '它为什么对你重要，谁会卡住、在什么时候卡住，以及怎样会让他们好一些。'), lessons: 4, state: 'done' },
+    leave: T('Why it matters to you, who gets stuck and when, and what would be better for them.', '它为什么对你重要，谁会卡住、在什么时候卡住，以及怎样会让他们好一些。'), lessons: 4, state: 'next' },
   { n: '02', key: 'root', name: T('Root', '扎根'), title: T('Know who it is for', '弄清楚是为谁做的'),
     when: T('You are building for “everyone”, or you have not talked to anyone yet.', '你在为“所有人”做，或者还没跟任何人聊过。'),
-    leave: T('One real person, what happened the last time the problem came up, in their own words.', '一个真实的人，以及上一次这个问题出现时发生了什么，用对方自己的话说。'), lessons: 4, state: 'done' },
+    leave: T('One real person, what happened the last time the problem came up, in their own words.', '一个真实的人，以及上一次这个问题出现时发生了什么，用对方自己的话说。'), lessons: 4, state: 'next' },
   { n: '03', key: 'sprout', name: T('Sprout', '发芽'), title: T('Make the smallest offer', '做出最小的一版'),
     when: T('You keep adding features, or you cannot say what it is in one breath.', '你一直在加功能，或者一口气说不清它是什么。'),
-    leave: T('The smallest version one person can try on their own task.', '一个最小的版本，有一个人能拿去用在自己的事情上。'), lessons: 4, state: 'now', done: 2 },
+    leave: T('The smallest version one person can try on their own task.', '一个最小的版本，有一个人能拿去用在自己的事情上。'), lessons: 4, state: 'next' },
   { n: '04', key: 'bloom', name: T('Bloom', '开花'), title: T('Show the work', '把作品拿出来'),
     when: T('The work exists and nobody has seen it.', '东西已经做出来了，但还没人看过。'),
     leave: T('One place, one kind of person, one thing you want them to do next.', '一个地方，一类人，一件你希望他们接下来去做的事。'), lessons: 4, state: 'next' },
@@ -327,21 +327,24 @@ const MODULES = [
     when: T('People say “nice” and nothing happens.', '别人说“挺好”，然后就没有然后了。'),
     leave: T('A concrete invitation, one follow-up, and what a yes, a no or a silence taught you.', '一个具体的邀请，一次跟进，以及一个“好”、一个“不”或一阵沉默分别让你学到了什么。'), lessons: 3, state: 'next' },
 ];
-const stepBy = k => MODULES.find(m => m.key === k);
-const stepLabel = k => { const m = stepBy(k); return m ? `${t(m.name)} · ${t(m.title)}` : t(T('Any step', '任何一步')); };
-
-// The live cohort's sessions, named as on womenailab.pages.dev/winter-2026/launch/
-const SESSIONS = [
-  T('Choose What Matters', '选择重要的事'), T('Design Your AI Approach', '设计你的 AI 做法'), T('Build Something Real', '做出真东西'),
-  T('Make It Work in Real Life', '用到真实生活里'), T('Share, Reflect, Agency Check', '分享、回顾、主体性检查'),
+// Main path: the cohort's five sessions, named and described as on womenailab.pages.dev/winter-2026/launch/
+const COHORT = [
+  { n: '01', key: 'c1', title: T('Choose What Matters', '选择重要的事'), d: T('The one thing worth eight weeks, and your first small step.', '值得花八周去做的那一件事，以及你的第一小步。'), leave: T('Your own AI experiment', '你自己的 AI 实验'), lessons: 4, state: 'done' },
+  { n: '02', key: 'c2', title: T('Design Your AI Approach', '设计你的 AI 做法'), d: T('The role AI plays, the tools, and good context.', 'AI 扮演什么角色、用哪些工具、怎样给它好的背景信息。'), leave: T('A simple plan', '一个简单的计划'), lessons: 5, state: 'done' },
+  { n: '03', key: 'c3', title: T('Build Something Real', '做出真东西'), d: T('Turn “I want to…” into a first version you can use.', '把“我想……”变成一个你能用的第一版。'), leave: T('Version one', '第一版'), lessons: 6, state: 'now', done: 2 },
+  { n: '04', key: 'c4', title: T('Make It Work in Real Life', '用到真实生活里'), d: T('Use it for real, remove friction, automate what repeats.', '真的用起来，去掉别扭的地方，把重复的事自动化。'), leave: T('Something you use weekly', '一个你每周都在用的东西'), lessons: 4, state: 'next' },
+  { n: '05', key: 'c5', title: T('Share, Reflect, Agency Check', '分享、回顾、主体性检查'), d: T('What changed, and what do I keep human?', '改变了什么？哪些事我要留给自己？'), leave: T('Proof you can point to', '拿得出手的成果'), lessons: 3, state: 'next' },
 ];
+const stepBy = k => COHORT.find(m => m.key === k) || MODULES.find(m => m.key === k);
+const stepLabel = k => { const m = stepBy(k); if (!m) return t(T('Any step', '任何一步')); return m.name ? `Growth Map · ${t(m.name)}` : t(m.title); };
+const pathOf = k => k && k[0] === 'c' ? 'main' : 'growth';
 
 const CLIPS = [
-  { k: 'sprout', min: '3:40', title: T('Write a prompt you can reuse', '写一个能反复用的 prompt'), tool: 'ChatGPT · Claude' },
-  { k: 'sprout', min: '4:15', title: T('Turn a long chat into a Skill', '把一段长对话变成一个 Skill'), tool: 'Claude' },
-  { k: 'sprout', min: '3:05', title: T('Vibe code from your phone', '用手机 vibe coding'), tool: 'Mobile' },
-  { k: 'bloom', min: '4:50', title: T('Put a page on your own domain', '把网页放到自己的域名上'), tool: 'GitHub Pages' },
-  { k: 'any', min: '3:30', title: T('Add a human review step to an agent', '给 agent 加一道人工审核'), tool: 'Agents' },
+  { k: 'c2', min: '3:40', title: T('Write a prompt you can reuse', '写一个能反复用的 prompt'), tool: 'ChatGPT · Claude' },
+  { k: 'c4', min: '4:15', title: T('Turn a long chat into a Skill', '把一段长对话变成一个 Skill'), tool: 'Claude' },
+  { k: 'c3', min: '3:05', title: T('Vibe code from your phone', '用手机 vibe coding'), tool: 'Mobile' },
+  { k: 'c5', min: '4:50', title: T('Put a page on your own domain', '把网页放到自己的域名上'), tool: 'GitHub Pages' },
+  { k: 'c5', min: '3:30', title: T('Add a human review step to an agent', '给 agent 加一道人工审核'), tool: 'Agents' },
   { k: 'bloom', min: '2:55', title: T('Make a one-minute demo of your work', '给作品做一个一分钟 demo'), tool: 'NotebookLM' },
 ];
 
@@ -359,8 +362,8 @@ const YT = {
     ['tfTxVlGHb7I', T('Is It Too Much to Dream? Reimagining Our Future with AI', 'Is It Too Much to Dream? 和 AI 一起重新想象未来'), '1:00:59', T('Conversation', '对谈')],
   ],
   lives: [
-    ['9wswAR9M9oM', T('Exploring AI Tools Live: A Membership Platform Demo with Claude', 'Claude 实测：不写代码，现场搭会员平台 Demo'), '30:51', T('Live build · Sprout', '直播实测 · 发芽')],
-    ['xpsb61i_FLM', T('Exploring AI Tools Live: Making PPT & Excel with GLM 5.3', 'GLM 5.3 实测：AI 现场做 PPT 和 Excel'), '55:41', T('Live build', '直播实测')],
+    ['9wswAR9M9oM', T('Exploring AI Tools Live: A Membership Platform Demo with Claude', 'Claude 实测：不写代码，现场搭会员平台 Demo'), '30:51', T('Live build · Growth Map: Sprout', '直播实测 · Growth Map：发芽')],
+    ['xpsb61i_FLM', T('Exploring AI Tools Live: Making PPT & Excel with GLM 5.3', 'GLM 5.3 实测：AI 现场做 PPT 和 Excel'), '55:41', T('Live build · Design Your AI Approach', '直播实测 · 设计你的 AI 做法')],
   ],
 };
 const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -391,7 +394,7 @@ const LIVE = [
     ] },
   { id: 'meals', by: P_('A', 'w', 'Anna'), title: T('A weekly meal planner for a family of five', '五口之家的每周菜单'), forWho: T('her own family, then friends with kids', '自己家，然后是有孩子的朋友'), week: 5, status: T('In progress', '进行中'),
     updates: [
-      { w: 5, step: 'sprout', did: T('One screen: pick three dinners, get one shopping list. My sister used it on Sunday.', '一屏：选三顿晚饭，出一张购物清单。我妹妹周日用了。'), q: T('Would you rather plan on Sunday evening or on the way to the shop?', '你更想在周日晚上计划，还是去超市的路上计划？'),
+      { w: 5, step: 'c3', did: T('One screen: pick three dinners, get one shopping list. My sister used it on Sunday.', '一屏：选三顿晚饭，出一张购物清单。我妹妹周日用了。'), q: T('Would you rather plan on Sunday evening or on the way to the shop?', '你更想在周日晚上计划，还是去超市的路上计划？'),
         answers: [{ ...P_('S', 'c', 'Sofia'), text: T('On the way. Sunday evening never happens for me.', '路上。我周日晚上从来不会坐下来计划。') }], learned: null },
     ] },
   { id: 'nurses', by: P_('S', 'c', 'Sofia'), title: T('An AI news digest for nurses', '给护士的 AI 新闻摘要'), forWho: T('nurses on her ward', '她病房的护士同事'), week: 6, status: T('In progress', '进行中'),
@@ -400,7 +403,7 @@ const LIVE = [
     ] },
   { id: 'reading', by: P_('L', 'b', 'Lina'), title: T('A reading tracker for her book club', '读书会的阅读记录'), forWho: T('her book club of nine', '她九个人的读书会'), week: 2, status: T('In progress', '进行中'),
     updates: [
-      { w: 2, step: 'sprout', did: T('Made a shared page where everyone marks the chapter they reached.', '做了一个共享页面，每人标记读到的章节。'), q: T('Is it awkward if everyone can see how far you got?', '大家都能看到你读到哪，会不会尴尬？'),
+      { w: 2, step: 'c3', did: T('Made a shared page where everyone marks the chapter they reached.', '做了一个共享页面，每人标记读到的章节。'), q: T('Is it awkward if everyone can see how far you got?', '大家都能看到你读到哪，会不会尴尬？'),
         answers: [{ ...P_('Y', '', 'Yue'), text: T('A little. Maybe show it only after the meeting?', '有一点。也许聚会后才显示？') }], learned: null },
     ] },
 ];
@@ -475,7 +478,7 @@ function clipCard(c) {
 const V = {};
 
 V.home = () => {
-  const now = MODULES.find(m => m.state === 'now');
+  const now = COHORT.find(m => m.state === 'now');
   return `
   <div class="head">
     <span class="eyebrow">${t(T('Sunday 22 November', '11 月 22 日 · 周日'))}</span>
@@ -503,8 +506,8 @@ V.home = () => {
   <div class="grid g2">
     <section class="card">
       <span class="kicker">${t(T('Continue learning', '继续学习'))}</span>
-      <h2 class="h2">${t(now.name)} · ${t(now.title)}</h2>
-      <p class="small muted">${t(T('Growth Map · step 3 of 5 · lesson 3 of 4: Make the smallest version · 4 min clip + one exercise', 'Growth Map · 第 3/5 步 · 第 3/4 节：做出最小的版本 · 4 分钟短课 + 一个练习'))}</p>
+      <h2 class="h2">${t(now.title)} · ${t(T('Make the smallest version', '做出最小的版本'))}</h2>
+      <p class="small muted">${t(T('Build with AI · step 3 of 5 · lesson 3 of 6 · 4 min clip + one exercise', '用 AI 做成一件事 · 第 3/5 步 · 第 3/6 节 · 4 分钟短课 + 一个练习'))}</p>
       <div class="bar" aria-hidden="true"><i style="width:48%"></i></div>
       <div class="row between"><span class="tnum dim">2/5 ${t(T('steps', '步'))}</span><a class="btn sm" href="#lesson">${t(T('Resume', '继续'))}</a></div>
     </section>
@@ -545,18 +548,18 @@ V.learn = () => `
       ${YT.talks.map(([id, ti, d, k]) => ytCard(id, ti, d, k, false)).join('')}
       ${YT.lives.map(([id, ti, d, k]) => ytCard(id, ti, d, k, false)).join('')}
     </div>
-    <p class="small dim">${t(T('Conversations and live builds: the messy process, unedited. Seed, the first step of the Growth Map, is free too.', '对谈和直播：不剪辑、不完美的真实过程。Growth Map 的第一步“种子”也免费。'))}</p>
+    <p class="small dim">${t(T('Conversations and live builds: the messy process, unedited. Step 1, Choose What Matters, is free too.', '对谈和直播：不剪辑、不完美的真实过程。第 1 步“选择重要的事”也免费。'))}</p>
   </section>
 
   <div class="sec-top"><div><span class="chip tier-mem">${t(T('Members', '会员'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Learn step by step, with feedback', '跟着路径学，有人给反馈'))}</h2></div><a class="small" href="#join">${t(T('See membership', '查看会员'))} →</a></div>
 
   <section class="sec">
-    <div class="sec-top"><div><span class="kicker m">${t(T('Five steps to make one thing with AI', '用 AI 做成一件事的五步'))}</span><h2 class="h2" style="margin-top:6px">Growth Map</h2></div><a class="small" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('The same five steps, in the same words, as in Grove', '和 Grove 里的五步一样，用的是同样的话'))} ↗</a></div>
-    <div class="path">${MODULES.map(m => `
+    <div class="sec-top"><div><span class="kicker m">${t(T('Main path · the cohort’s five sessions', '主路径 · Cohort 的五次课'))}</span><h2 class="h2" style="margin-top:6px">${t(T('Build with AI', '用 AI 做成一件事'))}</h2></div><span class="small dim">${t(T('For something your own life needs: work, family, money', '为你自己生活里需要的事：工作、家庭、理财'))}</span></div>
+    <div class="path">${COHORT.map(m => `
       <div class="mod ${m.state}">
         <span class="n">${m.state === 'done' ? '✓ ' : ''}${m.n}</span>
-        <div style="min-width:0;display:grid;gap:5px"><h3>${t(m.name)} · ${t(m.title)} <span class="chip ${m.n === '01' ? 'tier-free' : 'tier-mem'}" style="margin-left:6px;vertical-align:2px">${m.n === '01' ? t(T('Free', '免费')) : t(T('Members', '会员'))}</span></h3>
-          <p><span class="mono dim">${t(T('When', '什么时候'))}</span> ${t(m.when)}</p>
+        <div style="min-width:0;display:grid;gap:5px"><h3>${t(m.title)} <span class="chip ${m.n === '01' ? 'tier-free' : 'tier-mem'}" style="margin-left:6px;vertical-align:2px">${m.n === '01' ? t(T('Free', '免费')) : t(T('Members', '会员'))}</span></h3>
+          <p>${t(m.d)}</p>
           <p><span class="mono dim">${t(T('You leave with', '你会带走'))}</span> ${t(m.leave)}</p></div>
         ${m.state === 'now' ? `<a class="btn sm" href="#lesson">${t(T('Continue', '继续'))} · ${m.done}/${m.lessons}</a>` : `<span class="chip ${m.state === 'done' ? 'm' : ''}">${m.state === 'done' ? t(T('Done', '已完成')) : m.lessons + ' ' + t(T('lessons', '节'))}</span>`}
       </div>`).join('')}</div>
@@ -564,11 +567,23 @@ V.learn = () => `
   </section>
 
   <section class="sec">
+    <div class="sec-top"><div><span class="kicker">${t(T('Optional · when you want others to use it', '可选 · 想让别人也用的时候'))}</span><h2 class="h2" style="margin-top:6px">Growth Map</h2><p class="small muted" style="margin-top:4px">${t(T('Designing a digital product someone else can try: five steps, the same names and words as in Grove.', '设计一个别人能试用的数字产品：五步，和 Grove 里的名字、说法完全一样。'))}</p></div><a class="small" href="https://randing-create.github.io/grove/" target="_blank" rel="noopener">${t(T('Open the Growth Map in Grove', '在 Grove 里打开 Growth Map'))} ↗</a></div>
+    <div class="path">${MODULES.map(m => `
+      <div class="mod ${m.state}">
+        <span class="n">${m.n}</span>
+        <div style="min-width:0;display:grid;gap:5px"><h3>${t(m.name)} · ${t(m.title)}</h3>
+          <p><span class="mono dim">${t(T('When', '什么时候'))}</span> ${t(m.when)}</p>
+          <p><span class="mono dim">${t(T('You leave with', '你会带走'))}</span> ${t(m.leave)}</p></div>
+        <span class="chip">${t(T('Optional', '可选'))}</span>
+      </div>`).join('')}</div>
+  </section>
+
+  <section class="sec">
     <div class="sec-top">
       <div><span class="kicker">${t(T('Skill clips · 3–5 minutes · members', '技能短课 · 3–5 分钟 · 会员'))}</span><h2 class="h2" style="margin-top:6px">${t(T('One move at a time', '一次学一招'))}</h2></div>
-      <div class="filters" role="group" aria-label="Filter">${[['all', T('All', '全部')], ...MODULES.map(m => [m.key, m.name]), ['any', T('Any step', '任何一步')]].map(([k, l]) => `<button type="button" class="chip ${S.skill === k ? 'on' : ''}" data-act="skill" data-k="${k}">${t(l)}</button>`).join('')}</div>
+      <div class="filters" role="group" aria-label="Filter">${[['all', T('All', '全部')], ['main', T('Build with AI', '用 AI 做成一件事')], ['growth', T('Growth Map', 'Growth Map')]].map(([k, l]) => `<button type="button" class="chip ${S.skill === k ? 'on' : ''}" data-act="skill" data-k="${k}">${t(l)}</button>`).join('')}</div>
     </div>
-    <div class="grid g3">${CLIPS.filter(c => S.skill === 'all' || c.k === S.skill).map(clipCard).join('') || `<p class="muted">${t(T('No clips for this step yet.', '这一步还没有短课。'))}</p>`}</div>
+    <div class="grid g3">${CLIPS.filter(c => S.skill === 'all' || pathOf(c.k) === S.skill).map(clipCard).join('') || `<p class="muted">${t(T('No clips for this path yet.', '这条路还没有短课。'))}</p>`}</div>
     <p class="small dim">${t(T('Clip titles come from real Lab project stories. Videos are placeholders in this prototype.', '短课标题来自实验室里真实的项目故事。原型里的视频是占位。'))}</p>
   </section>`;
 
@@ -597,19 +612,19 @@ V.lesson = () => {
       <div class="comment"><span class="avatar">M</span><div style="display:grid;gap:8px"><label class="f" for="cm">${t(T('Add to the discussion', '参与讨论'))}<textarea id="cm" rows="2" placeholder="${t(T('What did you cut? What did someone say?', '你砍掉了什么？别人说了什么？'))}"></textarea></label><div><button class="btn sm" type="button" data-act="comment">${t(T('Post', '发布'))}</button></div></div></div>
       <p class="small dim">${t(T('Example comments.', '示例评论。'))}</p></div>`;
   return `
-  <div class="row small"><a href="#learn">← ${t(T('Learn', '学'))}</a><span class="dim">/ Growth Map / 03 ${t(MODULES[2].name)} · ${t(MODULES[2].title)}</span></div>
+  <div class="row small"><a href="#learn">← ${t(T('Learn', '学'))}</a><span class="dim">/ ${t(T('Build with AI', '用 AI 做成一件事'))} / 03 ${t(COHORT[2].title)}</span></div>
   <div class="lesson">
     <div style="display:grid;gap:20px;min-width:0">
-      <div class="player"><span class="play" aria-hidden="true"></span><div class="cap"><span>${t(T('Clip 3 of 4', '第 3/4 节'))}</span><span>4:12</span></div></div>
-      <div class="head" style="gap:8px"><span class="eyebrow">${t(T('Sprout · lesson 3', '发芽 · 第 3 节'))}</span><h1 class="h2" style="font-size:1.8rem">${t(T('Make the smallest version', '做出最小的版本'))}</h1><p class="small muted">${t(T('With Ran & Tong · 4 min · one exercise', 'Ran & Tong · 4 分钟 · 一个练习'))}</p></div>
+      <div class="player"><span class="play" aria-hidden="true"></span><div class="cap"><span>${t(T('Clip 3 of 6', '第 3/6 节'))}</span><span>4:12</span></div></div>
+      <div class="head" style="gap:8px"><span class="eyebrow">${t(T('Build Something Real · lesson 3', '做出真东西 · 第 3 节'))}</span><h1 class="h2" style="font-size:1.8rem">${t(T('Make the smallest version', '做出最小的版本'))}</h1><p class="small muted">${t(T('With Ran & Tong · 4 min · one exercise', 'Ran & Tong · 4 分钟 · 一个练习'))}</p></div>
       <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="tab" data-k="${k}">${t(l)}${k === 'talk' ? ' · ' + (COMMENTS.length) : ''}</button>`).join('')}</div>
       ${body}
     </div>
     <aside style="display:grid;gap:16px">
       <div class="card">
-        <span class="kicker">${t(T('Step 03 · Sprout · Make the smallest offer', '第 03 步 · 发芽 · 做出最小的一版'))}</span>
+        <span class="kicker">${t(T('Step 03 · Build Something Real', '第 03 步 · 做出真东西'))}</span>
         <div class="outline">
-          ${[[T('Why small wins', '为什么要小'), 1], [T('Ask AI for three versions', '让 AI 给三个版本'), 1], [T('Make the smallest version', '做出最小的版本'), 2], [T('Watch one person try it on their own task', '看一个人拿它用在自己的事情上'), 0]].map(([l, s], i) => `<a href="#lesson" class="${s === 2 ? 'cur' : ''}"><span class="tick ${s === 1 ? 'on' : ''}"></span><span>${t(l)}</span><span class="tnum dim">${['3:20', '4:05', '4:12', '3:50'][i]}</span></a>`).join('')}
+          ${[[T('Why small wins', '为什么要小'), 1], [T('Ask AI for three versions', '让 AI 给三个版本'), 1], [T('Make the smallest version', '做出最小的版本'), 2], [T('Show it to one person', '给一个人看'), 0], [T('Read a reaction', '读懂反馈'), 0], [T('Decide what is next', '决定下一步'), 0]].map(([l, s], i) => `<a href="#lesson" class="${s === 2 ? 'cur' : ''}"><span class="tick ${s === 1 ? 'on' : ''}"></span><span>${t(l)}</span><span class="tnum dim">${['3:20', '4:05', '4:12', '3:50', '4:30', '2:40'][i]}</span></a>`).join('')}
         </div>
       </div>
       <div class="card flat">
@@ -694,7 +709,7 @@ V.circle = () => `
   </section>
   <section class="sec">
     <h2 class="h2">${t(T('Cohort sessions', 'Cohort 共创课'))}</h2>
-    <div class="timeline">${SESSIONS.map((m, i) => `<div class="tl ${i < 2 ? 'done' : ''}"><span class="mono dim">${t(T('Session', '第')) } ${i + 1}${lang === 'zh' ? ' 次' : ''}</span><b>${t(m)}</b><span>${i < 2 ? t(T('Replay in Learn', '回放在 Learn')) : t(T('Date TBC', '日期待定'))}</span></div>`).join('')}</div>
+    <div class="timeline">${COHORT.map((m, i) => `<div class="tl ${i < 2 ? 'done' : ''}"><span class="mono dim">${t(T('Session', '第')) } ${i + 1}${lang === 'zh' ? ' 次' : ''}</span><b>${t(m.title)}</b><span>${i < 2 ? t(T('Replay in Learn', '回放在 Learn')) : t(T('Date TBC', '日期待定'))}</span></div>`).join('')}</div>
   </section>
   <div class="grid g3">
     <section class="card"><span class="kicker w">${t(T('Alumni · every two months', 'Alumni · 每两个月'))}</span><h2 class="h2">${t(T('Alumni gathering', 'Alumni 聚会'))}</h2><p class="small muted">${t(T('Everyone who finished a cohort. Bring what you built since; leave with one next step. Next date to be announced.', '所有完成过 Cohort 的人。带上你之后做的东西，带走下一步。下次日期待定。'))}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Remind me', '提醒我'))}</button></div></section>
@@ -718,7 +733,7 @@ V.grove = () => `
       <div class="card flat">
         <span class="kicker m">${t(T('How Grove connects to the Academy', 'Grove 和 Academy 怎么连'))}</span>
         <ul class="small muted" style="margin:0;padding-left:1.2em;display:grid;gap:6px">
-          <li>${t(T('The Academy follows the same five Growth Map steps as Grove: Seed, Root, Sprout, Bloom, Pollinate.', 'Academy 和 Grove 用的是同样的 Growth Map 五步：种子、扎根、发芽、开花、传粉。'))}</li>
+          <li>${t(T('When you want others to use what you made, the Academy’s Growth Map path uses the same five steps and words as Grove: Seed, Root, Sprout, Bloom, Pollinate.', '想让别人也用你做的东西时，Academy 的 Growth Map 和 Grove 用的是同样的五步、同样的话：种子、扎根、发芽、开花、传粉。'))}</li>
           <li>${t(T('Any lesson exercise can become today’s step.', '任何一节课的练习都可以变成今天这一步。'))}</li>
           <li>${t(T('Your weekly review drafts this week’s project update. You decide whether to post it.', '每周回顾会起草本周的项目进展，发不发由你决定。'))}</li>
           <li>${t(T('Cohort members can choose to show their rings to their group.', '共创营成员可以选择把圆环给小组看。'))}</li>
@@ -745,7 +760,7 @@ V.join = () => `
   </div>
   <div class="grid g3">
     <section class="card tier"><span class="kicker">${t(T('Open', '开放'))}</span><span class="price">${t(T('Free', '免费'))}</span>
-      <ul>${[T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Seed, the first Growth Map step', 'Growth Map 第一步“种子”'), T('Free meetups and workshops', '免费 meetup 和工作坊'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <ul>${[T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Step 1 of the main path: Choose What Matters', '主路径第 1 步：选择重要的事'), T('Free meetups and workshops', '免费 meetup 和工作坊'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
       <button class="btn ghost" type="button" data-act="join">${t(T('Create a free account', '免费注册'))}</button></section>
     <section class="card tier hi"><span class="kicker m">${t(T('Member', '会员'))}</span><span class="price">${t(T('Price to be tested', '价格待测试'))}</span>
       <ul>${[T('The full path and every skill clip', '完整路径和全部技能短课'), T('Live replays, cut into chapters', '直播回放，按章节剪辑'), T('Monthly Lab Call: build live, then share', '每月 Lab Call：现场 build 再分享'), T('Comments and feedback from hosts', '主理人评论和反馈')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
@@ -773,7 +788,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.3.0</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.4.0</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
