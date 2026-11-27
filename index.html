@@ -297,6 +297,8 @@ body.zh .quote { font-weight: 500; font-size: 1.3rem; }
 .chip.on { background: var(--mint); color: var(--on-mint); border-color: var(--mint); }
 .chip.m, .tier-free { background: color-mix(in srgb, var(--green) 30%, transparent); color: var(--mint); border-color: transparent; }
 .chip.w, .tier-mem { background: color-mix(in srgb, var(--gold) 32%, transparent); color: var(--warm); border-color: transparent; }
+.tier-kit { background: color-mix(in srgb, var(--peach) 38%, transparent); color: var(--warm); border-color: transparent; }
+.kits .card { display: grid; gap: 8px; align-content: start; }
 button.chip { border: 1.5px solid transparent; }
 .path { border-radius: 24px; border-color: var(--rule); }
 .mod { background: var(--bg-card); border-top-color: var(--rule); }
@@ -399,6 +401,14 @@ const MODULES = [
     leave: T('A concrete invitation, one follow-up, and what a yes, a no or a silence taught you.', '一个具体的邀请，一次跟进，以及一个“好”、一个“不”或一阵沉默分别让你学到了什么。'), lessons: 3, state: 'next' },
 ];
 // Main path: the cohort's five sessions, named and described as on womenailab.pages.dev/winter-2026/launch/
+/* Project kits for the two-hour build-alongs (DECISIONS 2026-11-27: job search, family, personal finance).
+   Sample cards: the first two follow members' own builds; dates and the final price are not set. */
+const KITS = [
+  { title: T('Job search', '求职'), d: T('A job-search workflow you build step by step, following a member’s own.', '一套求职工作流，跟着一位成员自己做过的版本，一步步搭出来。'), from: T('From a member’s build', '来自成员的作品'), leave: T('Your own job-search workflow', '你自己的求职工作流') },
+  { title: T('Family habits', '家庭习惯'), d: T('A small habit board or game that helps your family keep one healthy routine, from a member’s family health game.', '一个小看板或小游戏，帮家里坚持一个健康习惯，来自一位成员给家人做的健康打卡游戏。'), from: T('From a member’s build', '来自成员的作品'), leave: T('A habit board your family uses', '一个家里真的在用的习惯看板') },
+  { title: T('Personal finance', '个人理财'), d: T('See where your money goes each month, in a tool you built yourself and understand.', '每个月的钱花到哪里，用一个你自己做、自己看得懂的工具看清楚。'), from: T('New kit', '新套件'), leave: T('A money overview you keep up to date', '一个你自己会更新的收支总览') },
+];
+
 const COHORT = [
   { n: '01', key: 'c1', title: T('Choose What Matters', '选择重要的事'), d: T('The one thing worth eight weeks, and your first small step.', '值得花八周去做的那一件事，以及你的第一小步。'), leave: T('Your own AI experiment', '你自己的 AI 实验'), lessons: 4, state: 'done' },
   { n: '02', key: 'c2', title: T('Design Your AI Approach', '设计你的 AI 做法'), d: T('The role AI plays, the tools, and good context.', 'AI 扮演什么角色、用哪些工具、怎样给它好的背景信息。'), leave: T('A simple plan', '一个简单的计划'), lessons: 5, state: 'done' },
@@ -622,14 +632,20 @@ V.learn = () => `
     <p class="small dim">${t(T('Conversations and live builds: the messy process, unedited. Step 1, Choose What Matters, is free too.', '对谈和直播：不剪辑、不完美的真实过程。第 1 步“选择重要的事”也免费。'))}</p>
   </section>
 
-  <div class="sec-top"><div><span class="chip tier-mem">${t(T('Members', '会员'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Learn step by step, with feedback', '跟着路径学，有人给反馈'))}</h2></div><a class="small" href="#join">${t(T('See membership', '查看会员'))} →</a></div>
+  <section class="sec kits">
+    <div class="sec-top"><div><span class="chip tier-kit">${t(T('Build-along · 2 hours', 'Build-along · 2 小时'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Project kits', '项目套件'))}</h2></div><span class="small dim">${t(T('€29–49, price to be tested · dates to be announced', '€29–49，价格待测试 · 日期待定'))}</span></div>
+    <p class="small muted">${t(T('Make one thing your life needs in two hours, together. Each kit has the steps, the prompts and a finished example; you leave with your own version.', '两个小时，一起做出一件你生活里需要的东西。每个套件里有步骤、提示词和一个做好的例子，你带走的是你自己的版本。'))}</p>
+    <div class="grid g3">${KITS.map(k => `<div class="card"><span class="kicker">${t(k.from)}</span><h3>${t(k.title)}</h3><p class="small muted">${t(k.d)}</p><p class="small"><span class="mono dim">${t(T('You leave with', '你会带走'))}</span> ${t(k.leave)}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></div></div>`).join('')}</div>
+  </section>
+
+  <div class="sec-top"><div><span class="chip tier-mem">${t(T('Cohort', 'Cohort'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Learn step by step, with feedback', '跟着路径学，有人给反馈'))}</h2></div><a class="small" href="#join">${t(T('See ways in', '查看加入方式'))} →</a></div>
 
   <section class="sec">
     <div class="sec-top"><div><span class="kicker m">${t(T('Main path · the cohort’s five sessions', '主路径 · Cohort 的五次课'))}</span><h2 class="h2" style="margin-top:6px">${t(T('Build with AI', '用 AI 做成一件事'))}</h2></div><span class="small dim">${t(T('For something your own life needs: work, family, money', '为你自己生活里需要的事：工作、家庭、理财'))}</span></div>
     <div class="path">${COHORT.map(m => `
       <div class="mod ${m.state}">
         <span class="n">${m.state === 'done' ? '✓ ' : ''}${m.n}</span>
-        <div style="min-width:0;display:grid;gap:5px"><h3>${t(m.title)} <span class="chip ${m.n === '01' ? 'tier-free' : 'tier-mem'}" style="margin-left:6px;vertical-align:2px">${m.n === '01' ? t(T('Free', '免费')) : t(T('Members', '会员'))}</span></h3>
+        <div style="min-width:0;display:grid;gap:5px"><h3>${t(m.title)} <span class="chip ${m.n === '01' ? 'tier-free' : 'tier-mem'}" style="margin-left:6px;vertical-align:2px">${m.n === '01' ? t(T('Free', '免费')) : t(T('Cohort', 'Cohort'))}</span></h3>
           <p>${t(m.d)}</p>
           <p><span class="mono dim">${t(T('You leave with', '你会带走'))}</span> ${t(m.leave)}</p></div>
         ${m.state === 'now' ? `<a class="btn sm" href="#lesson">${t(T('Continue', '继续'))} · ${m.done}/${m.lessons}</a>` : `<span class="chip ${m.state === 'done' ? 'm' : ''}">${m.state === 'done' ? t(T('Done', '已完成')) : m.lessons + ' ' + t(T('lessons', '节'))}</span>`}
@@ -821,21 +837,22 @@ V.grove = () => `
 
 V.join = () => `
   <div class="head">
-    <span class="eyebrow">${t(T('Membership', '会员'))}</span>
+    <span class="eyebrow">${t(T('Ways in', '加入方式'))}</span>
     <h1 class="h1">${t(T('Three ways <em>in</em>.', '三种<em>加入</em>方式。'))}</h1>
     <p class="lede">${t(T('Made from women, for women. AI is not the center: people, creativity and care are. Everyone is welcome to learn here.', '由女性创造，为女性设计。AI 不是中心，人、创造力和关怀才是。欢迎每个人来这里学习。'))}</p>
   </div>
   <div class="grid g3">
     <section class="card tier"><span class="kicker">${t(T('Open', '开放'))}</span><span class="price">${t(T('Free', '免费'))}</span>
-      <ul>${[T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Step 1 of the main path: Choose What Matters', '主路径第 1 步：选择重要的事'), T('Free meetups and workshops', '免费 meetup 和工作坊'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <ul>${[T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Step 1 of the main path: Choose What Matters', '主路径第 1 步：选择重要的事'), T('YouTube builds and project examples', 'YouTube 上的实做视频和项目示例'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
       <button class="btn ghost" type="button" data-act="join">${t(T('Create a free account', '免费注册'))}</button></section>
-    <section class="card tier hi"><span class="kicker m">${t(T('Member', '会员'))}</span><span class="price">${t(T('Price to be tested', '价格待测试'))}</span>
-      <ul>${[T('The full path and every skill clip', '完整路径和全部技能短课'), T('Live replays, cut into chapters', '直播回放，按章节剪辑'), T('Monthly Lab Call: build live, then share', '每月 Lab Call：现场 build 再分享'), T('Comments and feedback from hosts', '主理人评论和反馈')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
-      <button class="btn" type="button" data-act="join">${t(T('Join the waitlist', '加入候补'))}</button></section>
-    <section class="card tier"><span class="kicker w">${t(T('Cohort', '共创营'))}</span><span class="price">${t(T('Fee announced with the cohort', '费用随下一期公布'))}</span>
-      <ul>${[T('Everything in Member', '包含全部会员内容'), T('8 weeks, 5 live sessions, ≤ 12 people', '8 周，5 次直播共创，最多 12 人'), T('Office hours and a small group that knows your project', 'Office hours，以及了解你项目的小组'), T('Financial support available', '有资助名额')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+    <section class="card tier hi"><span class="kicker m">${t(T('Build-along · 2 hours', 'Build-along · 2 小时'))}</span><span class="price">€29–49</span>
+      <ul>${[T('Two hours, together, around one project kit', '两小时，一起围绕一个项目套件来做'), T('Kits: job search, family habits, personal finance', '套件：求职、家庭习惯、个人理财'), T('You leave with your own working version', '带走你自己能用的版本'), T('Price to be tested; dates to be announced', '价格待测试，日期待定')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <button class="btn" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></section>
+    <section class="card tier"><span class="kicker w">${t(T('Cohort', '共创营'))}</span><span class="price">€480 / €569</span>
+      <ul>${[T('February 2027 · 8 weeks, 5 live sessions, ≤ 12 people', '2027 年 2 月 · 8 周，5 次直播共创，最多 12 人'), T('The whole main path, Build with AI', '完整的主路径：用 AI 做成一件事'), T('Office hours and a small group that knows your project', 'Office hours，以及了解你项目的小组'), T('Financial support available', '有资助名额')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
       <a class="btn ghost" href="https://womenailab.pages.dev/winter-2026/" target="_blank" rel="noopener">${t(T('Apply for 2027 Winter', '申请 2027 冬季'))} ↗</a></section>
   </div>
+  <p class="small dim">${t(T('Standard or premium, as listed on our website. Membership, with the kit library, replays and Circle, comes later, once people come back for more.', '标准版或高级版，以官网标价为准。会员（套件库、回放和 Circle）等有回头客之后再开。'))}</p>
   <div class="grid g3">
     ${[[T('Create', '创造'), T('Create, do not just consume. Practise by making real things.', '去创造，不只是消费。用做真东西来练习。')], [T('Co-create', '共创'), T('Small groups, deeper trust. Be seen, supported and challenged.', '小组，更深的信任。被看见、被支持、被挑战。')], [T('Stay human', '保持人性'), T('Keep your own judgment, your voice and what you own.', '保持你自己的判断、声音和你拥有的东西。')]].map(([h, p]) => `<div style="display:grid;gap:6px"><span class="kicker m">${t(h)}</span><p class="muted small">${t(p)}</p></div>`).join('')}
   </div>`;
@@ -855,7 +872,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.5.0</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.6.0</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
