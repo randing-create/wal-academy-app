@@ -309,7 +309,14 @@ body.zh .quote { font-weight: 500; font-size: 1.3rem; }
 .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; background: color-mix(in srgb, var(--green) 45%, transparent); color: var(--mint); flex: none; }
 .copyrow { display: flex; gap: 8px; } .copyrow input { flex: 1; min-width: 0; }
 .storycard { text-align: left; display: grid; gap: 8px; align-content: start; cursor: pointer; font: inherit; color: inherit; }
-.storycard img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--rule); }
+.storycard img, .storycard .ph { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--rule); }
+.storycard .ph { display: grid; place-content: center; justify-items: center; gap: 4px; }
+.storycard .ph b { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; }
+.storycard .ph span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.ph0 { background: color-mix(in srgb, var(--green) 35%, var(--bg-card)); color: var(--mint); }
+.ph1 { background: color-mix(in srgb, var(--gold) 38%, var(--bg-card)); color: var(--warm); }
+.ph2 { background: color-mix(in srgb, var(--lilac) 45%, var(--bg-card)); color: #5B4A8A; }
+.ph3 { background: color-mix(in srgb, var(--peach) 45%, var(--bg-card)); color: var(--warm); }
 @media (max-width: 640px) { .copyrow { flex-direction: column; } }
 .fold { background: var(--bg-card); border: 1px solid var(--rule, #E2DACB); border-radius: 24px; padding: 22px 24px; }
 .fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
@@ -901,13 +908,13 @@ const STORIES = [
     why: T('Living far from her family, Ran wanted a concrete way to support her dad’s recovery. His feedback kept changing what the tool needed to do.', 'Ran 离家很远，想用一个具体的方式支持爸爸康复。爸爸的反馈一直在改变这个工具该做什么。'),
     built: [T('Built and deployed a first web app.', '做出并上线了第一个网页 app。'), T('Added a family view and voice encouragement.', '加了家人视图和语音鼓励。'), T('Added photo-based nutrition estimates after Dad asked for them.', '爸爸提出想要后，加了拍照估算营养。')],
     learned: T('Making a demo is not the hardest part. Making something a real person wants to return to is.', '做个 demo 不是最难的。做出一个真实的人愿意回来用的东西才难。'),
-    q: T('What would make a remote-care tool genuinely useful to your family?', '一个远程照顾的工具，怎样才对你的家人真正有用？'), tools: ['ChatGPT', 'Claude', 'Replit'], kit: 1 },
+    q: T('What would make a remote-care tool genuinely useful to your family?', '一个远程照顾的工具，怎样才对你的家人真正有用？'), tools: ['ChatGPT', 'Claude', 'Replit'], url: 'https://randing-create.github.io/Care-Companion-Public/', img: '../media/stories/care.png', kit: 1 },
   { id: 'p15', dim: 'you', name: T('A family habit game', '家庭习惯小游戏'), by: 'Ran', role: T('Founder, builder, coach', '创始人、builder、教练'),
     sum: T('A WeChat mini program that turns a family’s daily health check-ins into a shared board game.', '一个微信小程序，把一家人每天的健康打卡变成一起玩的棋盘游戏。'),
     why: T('It is easy to quietly stop a habit when you are doing it alone. A shared game gives family members a small reason to come back, without another app or password.', '一个人坚持习惯，很容易悄悄放弃。一起玩的游戏给家人一个回来的小理由，也不用再装 app、记密码。'),
     built: [T('Built shared check-ins, a board game, trends and encouragement.', '做了共同打卡、棋盘游戏、趋势和鼓励。'), T('Fixed real-world date alignment and the rules for who can roll the dice.', '修好了真实日期的对齐，以及谁能掷骰子的规则。'), T('Added activity choices and separate family entrances.', '加了活动选择，每个家人有自己的入口。')],
     learned: T('A demo should use a separate environment and fictional data. Privacy cannot rely on hoping everything was deleted.', 'Demo 要用单独的环境和虚构的数据。隐私不能靠希望东西都删干净了。'),
-    q: T('Would a shared game help your family keep a habit?', '一起玩的游戏，会帮你家坚持一个习惯吗？'), tools: ['Claude', 'WeChat'], kit: 1 },
+    q: T('Would a shared game help your family keep a habit?', '一起玩的游戏，会帮你家坚持一个习惯吗？'), tools: ['Claude', 'WeChat'], img: '../media/stories/family-check-in-card.png', kit: 1 },
   { id: 'p5', dim: 'you', name: T('Chinese reading, through stories', '用故事学认字'), by: 'Bing', role: T('Building through everyday questions', '从日常的问题出发做东西'),
     sum: T('An experiment in helping a child learn Chinese characters through stories and track what sticks.', '一个实验：用故事帮孩子认汉字，并记录哪些记住了。'),
     why: T('Flashcards did not keep track of what her child remembered, and isolated characters lacked context. She wanted to put the words back into a story.', '识字卡记不住孩子记住了哪些，单个的字也没有上下文。她想把字放回故事里。'),
@@ -937,7 +944,7 @@ const STORIES = [
     why: T('Ideas stall when nobody sees them and when the next step feels too big. Ran built Grove for builders like the women in WAL, and for anyone else.', '想法卡住，往往是因为没人看见，或者下一步太大。Ran 为 WAL 里的女性，也为任何人，做了 Grove。'),
     built: [T('Launched on 15 November 2026 as a live beta.', '2026 年 11 月 15 日上线测试版。'), T('Seven testers gave feedback in calls and messages.', '七位测试者通过通话和消息给了反馈。'), T('Shipped ten updates in two days from their feedback.', '根据反馈，两天发了十个版本。')],
     learned: T('People love the parts that do not push: five minutes is enough, and a rest day counts.', '大家最喜欢不逼人的部分：五分钟就够，休息也算数。'),
-    q: T('What is the one thing you keep putting off?', '你一直拖着的那件事是什么？'), tools: ['Claude Code', 'Codex', 'GitHub'], url: 'https://randing-create.github.io/grove/', img: '../media/grove-today.jpg', kit: null, live: true },
+    q: T('What is the one thing you keep putting off?', '你一直拖着的那件事是什么？'), tools: ['Claude Code', 'Codex', 'GitHub'], url: 'https://randing-create.github.io/grove/', img: '../media/stories/grove.png', kit: null, live: true },
   { id: 'p2', dim: 'future', name: T('A community website', '一个社群网站'), by: T('Anonymous builder', '匿名 builder'), role: null,
     sum: T('A short update on restructuring the WoMen AI Lab community website.', '一条关于重整 WoMen AI Lab 社群网站的简短进展。'),
     why: T('To support WoMen AI Lab.', '为了支持 WoMen AI Lab。'),
@@ -1042,7 +1049,8 @@ V.story = () => {
 };
 
 
-const storyCard = x => `<button class="card storycard" type="button" data-act="story" data-id="${x.id}"><span class="small dim">${esc(byName(x))}</span><h3>${esc(t(x.name))}</h3><span class="small muted">${esc(t(x.sum))}</span><span class="small" style="color:var(--mint)">${t(T('Read the story', '看这个故事'))} →</span></button>`;
+const KIND = { p5: T('App', '应用'), p25: T('Website', '网站'), p2: T('Website', '网站') };
+const storyCard = (x, i) => `<button class="card storycard" type="button" data-act="story" data-id="${x.id}">${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : `<span class="ph ph${i % 4}" aria-hidden="true"><b>${esc(byName(x)[0])}</b><span>${KIND[x.id] ? t(KIND[x.id]) : ''}</span></span>`}<span class="small dim">${esc(byName(x))}</span><h3>${esc(t(x.name))}</h3><span class="small muted">${esc(t(x.sum))}</span><span class="small" style="color:var(--mint)">${t(T('Read the story', '看这个故事'))} →</span></button>`;
 
 /* ---------- render ---------- */
 const ROUTES = Object.keys(V);
