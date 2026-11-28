@@ -977,12 +977,21 @@ const STORIES = [
     built: [T('Built an HTML explorer with Codex.', '用 Codex 做了一个网页互动模型。'), T('Added two adjustable paths and a no-AI-practice baseline.', '加了两条可调的路径，和一条「不练 AI」的基线。'), T('Made the assumptions visible so people can question the model.', '把假设摆出来，让人可以质疑这个模型。')],
     learned: T('Starting earlier only helps if you solve something that matters and learn as you go. You still need your own judgment.', '早点开始有用的前提是：解决一件重要的事，边做边学。自己的判断还是不能丢。'),
     q: T('Which assumption would you change first?', '你会先改哪个假设？'), tools: ['Codex'], url: 'https://randing-create.github.io/compounding-capacity-explorer/', img: '../media/grow.png', kit: null },
-  { id: 'p13', dim: 'future', name: T('Beethoven, seen from the inside', '从内部看贝多芬'), by: 'Ran', role: T('Founder, builder, coach', '创始人、builder、教练'),
+  { id: 'p13', dim: 'you', name: T('Beethoven, seen from the inside', '从内部看贝多芬'), by: 'Ran', role: T('Founder, builder, coach', '创始人、builder、教练'),
     sum: T('A visual interpretation of Beethoven’s Fifth, moving through unease, struggle and the possibility of co-creation.', '对贝多芬第五交响曲的视觉诠释，穿过不安、挣扎，走向共创的可能。'),
     why: T('After an AI agent acted on her behalf for the first time, Ran could not sleep. Listening to Beethoven, she began to see images and wanted to make that inner story visible.', '第一次让 AI agent 替她行动之后，Ran 失眠了。听着贝多芬，她开始看到画面，想把心里的这个故事画出来。'),
     built: [T('Listened, then wrote down the images.', '先听，再把画面写下来。'), T('Mapped musical events to visual moments.', '把音乐里的段落对应到画面上。'), T('After costly video experiments, chose simple drawings and HTML animation.', '试过昂贵的图生视频之后，选了简单的手绘和网页动画。')],
     learned: T('The story and visual language matter more than the newest tool.', '故事和画面语言，比最新的工具更重要。'),
     q: T('Where do you feel the music and the image connect?', '你在哪里感觉到音乐和画面连在一起？'), tools: ['ChatGPT', 'Claude'], url: 'https://randing-create.github.io/Beethoven5-animatic/', img: '../media/beethoven.png', kit: null },
+];
+/* Founders' community work, all public: womenailab.pages.dev and the WAL YouTube channel. */
+const COMMUNITY = [
+  { name: T('“Learn AI with AI”, a talk with Seahorse Planet', '「用 AI 学 AI」，和海马星球一起的分享'), by: T('Ran & Tong', 'Ran 和 Tong'), url: 'https://womenailab.pages.dev/talks/ai-learn-ai/',
+    sum: T('A one-hour Chinese-language talk: why now, what AI can do, and making a web page from one sentence.', '一小时的中文分享：为什么是现在，AI 能做什么，从一句话做出一个网页开始动手。') },
+  { name: T('Free workshops and meetups', '免费 workshop 和 meetup'), by: T('Ran & Tong', 'Ran 和 Tong'), url: 'https://womenailab.pages.dev/events/',
+    sum: T('“Find your 8-week AI experiment”, meetups in Munich and Stuttgart, and the third AI & Agency Café in Munich on 28 November.', '「找到你的 8 周 AI 实验」workshop，慕尼黑和斯图加特的 meetup，11 月 28 日在慕尼黑办第三场 AI & Agency Café。') },
+  { name: T('Live builds and Shorts on YouTube', 'YouTube 上的直播实做和 Shorts'), by: T('Ran & Tong', 'Ran 和 Tong'), url: YT_CHANNEL,
+    sum: T('We build in public: unedited live builds, conversations and one-minute Shorts.', '我们公开地做：不剪辑的直播实做、对谈和一分钟 Shorts。') },
 ];
 const storyBy = id => STORIES.find(x => x.id === id) || STORIES[1];
 const byName = s => typeof s.by === 'string' ? s.by : t(s.by);
@@ -1048,6 +1057,7 @@ const discover = () => `
     <div class="dims">${Object.entries(DIMS).map(([k, d]) => `
       <div class="dim ${k}"><span class="kicker">${t(d.label)}</span><p class="small muted">${t(d.d)}</p>
         ${STORIES.filter(x => x.dim === k).map(x => `<button class="mini" type="button" data-act="story" data-id="${x.id}"><span class="small dim">${esc(byName(x))}</span><h3>${esc(t(x.name))}</h3><span class="small muted">${esc(t(x.sum))}</span></button>`).join('')}
+        ${k === 'future' ? `<span class="small dim" style="margin-top:6px">${t(T('What we do for the community · by the WAL founders', '我们为社群做的事 · WAL 两位创始人'))}</span>${COMMUNITY.map(c => `<a class="mini" href="${c.url}" target="_blank" rel="noopener" style="text-decoration:none"><div class="row between"><span class="small dim">${t(c.by)}</span>${st('live')}</div><h3>${t(c.name)} ↗</h3><span class="small muted">${t(c.sum)}</span></a>`).join('')}` : ''}
       </div>`).join('')}</div>
   </section>`;
 
