@@ -404,6 +404,7 @@ const S = {
   sid: 'p15',
   handover: null,
   shareType: 'wip',
+  answers: {}, rx: {}, versions: {}, market: false,
   member: 'Mei',
   step: T('Send the one-line offer to Lina and ask what she would change', '把一句话介绍发给 Lina，问她会改哪里'),
   energy: 3,
@@ -996,6 +997,14 @@ const COMMUNITY = [
 const storyBy = id => STORIES.find(x => x.id === id) || STORIES[1];
 const byName = s => typeof s.by === 'string' ? s.by : t(s.by);
 
+const marketPanel = () => S.market ? `
+      <section class="card" id="market" style="display:grid;gap:8px">
+        <div class="row between"><span class="kicker">${t(T('Marketplace', 'Marketplace'))}</span>${st('road')}</div>
+        <p class="small">${t(T('Later, creators could share or sell their kits and tools here, and earn a share of what they bring in. Members would find solutions made by women who had the same need.', '以后，创作者可以在这里分享或出售自己的套件和工具，并从带来的收入里获得分成。会员能找到和自己有同样需要的女性做出来的办法。'))}</p>
+        <p class="small dim">${t(T('Not built yet. Nothing can be bought or sold here today.', '还没有做。现在这里不能买也不能卖任何东西。'))}</p>
+        <div><button class="btn sm ghost" type="button" data-act="market">${t(T('Close', '收起'))}</button></div>
+      </section>` : '';
+
 V.story = () => {
   const s = storyBy(S.sid), d = DIMS[s.dim], kit = s.kit !== null ? KITS[s.kit] : null;
   const clips = CLIPS.filter(c => s.dim === 'others' ? pathOf(c.k) === 'growth' : pathOf(c.k) === 'main').slice(0, 3);
@@ -1039,12 +1048,30 @@ V.story = () => {
           : `<p class="small muted">${t(T('No kit for this project yet. When a creator turns a project like this into steps, prompts and an example, it becomes a kit others can follow.', '这个项目还没有套件。等创作者把它整理成步骤、提示词和一个例子，它就会变成别人能照着做的套件。'))}</p><a class="small" href="#grow">${t(T('How projects become kits', '项目怎样变成套件'))} →</a>`}
       </section>
       <section class="card" style="display:grid;gap:8px">
-        <span class="kicker">${t(T('The creator’s question for you', '创作者想问你'))}</span>
-        <p>${esc(t(s.q))}</p>
-        <a class="small" href="#projects">${t(T('Answer and share in Projects', '去「项目」里回答和分享'))} →</a>
+        <span class="kicker">${t(T('From the creator', '来自创作者'))}</span>
+        ${s.url ? `<div class="row between"><a class="small" href="${s.url}" target="_blank" rel="noopener">${t(T('See or use it', '去看看或用一用'))} ↗</a>${st('live')}</div>` : `<p class="small muted">${t(T('This project has no public link yet.', '这个项目还没有公开的链接。'))}</p>`}
+        <div class="row between"><button class="btn sm ghost" type="button" data-act="market">${t(T('Marketplace', 'Marketplace'))}</button>${st('road')}</div>
       </section>
+      ${marketPanel()}
     </div>
   </div>
+  <section class="sec">
+    <div class="sec-top"><div><span class="kicker">${t(T('Conversation', '交流'))}</span><h2 class="h2" style="margin-top:6px">${t(T('The creator asks', '创作者想问你'))}: ${esc(t(s.q))}</h2></div>${st('proto')}</div>
+    <div class="row" style="gap:8px">${[['useful', T('This helps me', '这个对我有用')], ['tried', T('I tried it', '我试过了')], ['make', T('I want to make one too', '我也想做一个')]].map(([k, l]) => { const n = ((S.rx[s.id] || {})[k]) || 0; return `<button type="button" class="chip ${n ? 'm' : ''}" data-act="rx" data-k="${k}" aria-pressed="${!!n}">${t(l)}${n ? ' · ' + n : ''}</button>`; }).join('')}</div>
+    <div class="grid g2" style="align-items:start">
+      <section class="card" style="display:grid;gap:10px">
+        <label class="f" for="ans2">${t(T('Your answer, from your own experience', '你的回答，从你自己的经历出发'))}<textarea id="ans2" rows="3"></textarea></label>
+        <div class="row"><button class="btn sm" type="button" data-act="answerStory">${t(T('Post answer', '发布回答'))}</button><span class="small dim">${t(T('In this prototype, nothing is saved or sent.', '这是原型，不保存、不发送。'))}</span></div>
+        ${(S.answers[s.id] || []).length ? (S.answers[s.id]).map(a => `<div style="display:grid;gap:2px;border-top:1px solid var(--rule);padding-top:10px"><span class="small"><b>${t(T('You', '你'))}</b> · <span class="dim">${t(T('just now · only in this prototype', '刚刚 · 仅在原型里'))}</span></span><p class="small">${esc(a)}</p></div>`).join('') : `<p class="small muted">${t(T('No answers yet. Be the first to answer.', '还没有人回答。成为第一个回答的人。'))}</p>`}
+      </section>
+      <section class="card" style="display:grid;gap:10px">
+        <span class="kicker">${t(T('I made my own version', '我做了我自己的版本'))}</span>
+        <p class="small muted">${t(T('Made something inspired by this? Leave a link so the creator and others can see it. This is how learners become creators.', '受这个项目启发做了东西？留个链接，让创作者和大家都看到。学员就是这样变成创作者的。'))}</p>
+        <div class="copyrow"><input type="text" id="ver" placeholder="${t(T('A link or one line about what you made', '一个链接，或一句话说说你做了什么'))}"><button class="btn sm ghost" type="button" data-act="myVersion">${t(T('Add', '添加'))}</button></div>
+        ${(S.versions[s.id] || []).map(v => `<p class="small">✓ ${esc(v)} <span class="dim">· ${t(T('only in this prototype', '仅在原型里'))}</span></p>`).join('')}
+      </section>
+    </div>
+  </section>
   <section class="sec">
     <div class="sec-top"><h2 class="h2">${t(T('Short tutorials for this kind of project', '做这类项目的短课'))}</h2>${st('proto')}</div>
     <div class="grid g3">${clips.map(clipCard).join('')}</div>
@@ -1097,8 +1124,9 @@ V.grow = () => `
        [T('Host a build-along', '主持一场 build-along'), T('Guide two hours of making with your kit, with a partner community or online.', '用你的套件，带两小时一起做，在合作社群里或线上。'), 'road'],
        [T('Share your expertise', '分享你的专长'), T('Give a guest session on what you know: your field, your tools, your mistakes.', '做一次客座分享：你的领域、你的工具、你踩过的坑。'), 'road'],
        [T('Bring your own audience', '带来你自己的受众'), T('Your products and followers find WAL through your work, and start at step one.', '你的产品和关注者通过你的作品找到 WAL，从第一步开始。'), 'road']]
-      .map(([h, d, k], i) => `<section class="card"><div class="row between"><span class="n mono dim">${i + 1}</span>${st(k)}</div><h3>${t(h)}</h3><p class="small muted">${t(d)}</p></section>`).join('')}
+      .map(([h, d, k], i) => `<section class="card"><div class="row between"><span class="n mono dim">${i + 1}</span>${st(k)}</div><h3>${t(h)}</h3><p class="small muted">${t(d)}</p>${i === 4 ? `<div><button class="btn sm ghost" type="button" data-act="market">${t(T('Marketplace', 'Marketplace'))}</button></div>` : ''}</section>`).join('')}
   </div>
+  ${marketPanel()}
   <p class="small muted">${t(T('The loop: new people arrive through creators’ projects and audiences, discover a real project, and start making their own.', '循环是这样的：新的人通过创作者的作品和受众来到这里，看到一个真实的项目，开始做自己的。'))}</p>
 
   <section class="sec">
@@ -1146,6 +1174,7 @@ function route() { let h = location.hash.slice(1); h = ALIAS[h] || h; return ROU
 
 function render() {
   const r = route();
+  if (r !== S.lastRoute) { S.market = false; S.lastRoute = r; }
   document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
   document.body.classList.toggle('zh', lang === 'zh');
   const active = r === 'lesson' ? 'learn' : (r === 'project' || r === 'story') ? 'projects' : r === 'partners' ? 'grow' : r;
@@ -1187,9 +1216,13 @@ document.addEventListener('click', e => {
     render(); toast(t(T('Update posted (this prototype only).', '已发布进展（仅原型）。')));
   }
   else if (a === 'comment') { const v = document.getElementById('cm').value.trim(); if (!v) return; COMMENTS.push({ i: 'M', c: '', name: 'Mei', ago: T('just now', '刚刚'), text: T(v, v) }); render(); }
-  else if (a === 'story') { e.preventDefault(); S.sid = b.dataset.id; S.handover = null; if (location.hash === '#story') { render(); window.scrollTo(0, 0); } else location.hash = '#story'; }
+  else if (a === 'story') { e.preventDefault(); S.sid = b.dataset.id; S.handover = null; S.market = false; if (location.hash === '#story') { render(); window.scrollTo(0, 0); } else location.hash = '#story'; }
   else if (a === 'handover') { S.handover = b.dataset.mode; render(); const h = document.getElementById('handover'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (a === 'copyGoal') { const v = document.getElementById('goal').value.trim(); if (!v) { toast(t(T('Write your goal first.', '先写下你的目标。'))); return; } try { navigator.clipboard.writeText(v); } catch (err) {} toast(t(T('Copied. Paste it as your goal in Grove.', '已复制。去 Grove 里贴成你的目标。'))); }
+  else if (a === 'answerStory') { const v = document.getElementById('ans2').value.trim(); if (!v) return; (S.answers[S.sid] = S.answers[S.sid] || []).push(v); render(); toast(t(T('Answer posted (this prototype only).', '已发布回答（仅原型）。'))); }
+  else if (a === 'rx') { const r = (S.rx[S.sid] = S.rx[S.sid] || {}); const k = b.dataset.k; r[k] = r[k] ? 0 : 1; if (k === 'make' && r[k]) { S.handover = 'adapt'; render(); const h = document.getElementById('handover'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else render(); }
+  else if (a === 'myVersion') { const v = document.getElementById('ver').value.trim(); if (!v) return; (S.versions[S.sid] = S.versions[S.sid] || []).push(v); render(); toast(t(T('Added. The creator would see this in the real Academy.', '已添加。正式版里，创作者会看到。'))); }
+  else if (a === 'market') { S.market = !document.getElementById('market'); render(); const m = document.getElementById('market'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (a === 'shareType') { S.shareType = b.dataset.k; render(); }
   else if (a === 'propose') toast(t(T('Thank you. Guest sessions are planned (demo only).', '谢谢！客座分享在计划中（仅演示）。')));
   else if (a === 'rsvp') toast(t(T('Seat saved (prototype).', '已预留（原型）。')));
