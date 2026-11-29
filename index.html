@@ -87,6 +87,8 @@ body.zh .h1 { letter-spacing: -.01em; line-height: 1.15; }
 .grid { display: grid; gap: 16px; }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tier .per { font-size: 13px; color: var(--ink-mute); margin-top: -10px; }
 .g-hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .card { background: var(--bg-card); border: 1px solid var(--rule-soft); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card.flat { background: transparent; border-color: var(--rule); }
@@ -239,7 +241,7 @@ label.f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; colo
 @media (prefers-reduced-motion: reduce) { .view { animation: none; } .toast { transition: none; } }
 
 @media (max-width: 1000px) {
-  .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lesson { grid-template-columns: minmax(0, 1fr); }
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -256,7 +258,7 @@ label.f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; colo
   .nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--mint); }
 }
 @media (max-width: 640px) {
-  .g2, .g3, .g-hero, .members, .three { grid-template-columns: minmax(0, 1fr); }
+  .g2, .g3, .g4, .g-hero, .members, .three { grid-template-columns: minmax(0, 1fr); }
   .mod { grid-template-columns: 40px minmax(0, 1fr); }
   .mod > :last-child { grid-column: 2; justify-self: start; }
   .wrap { gap: 28px; }
@@ -663,7 +665,7 @@ V.learn = () => `
   </section>
 
   <section class="sec kits">
-    <div class="sec-top"><div><span class="chip tier-kit">${t(T('Build-along · 2 hours', 'Build-along · 2 小时'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Project kits', '项目套件'))}</h2></div><span class="small dim">${t(T('€29–49, price to be tested · dates to be announced', '€29–49，价格待测试 · 日期待定'))}</span></div>
+    <div class="sec-top"><div><span class="chip tier-kit">${t(T('Build-along · 2 hours', 'Build-along · 2 小时'))}</span><h2 class="h2" style="margin-top:8px">${t(T('Project kits', '项目套件'))}</h2></div><span class="small dim">${t(T('€39, €29 for members · opens in 2027', '€39，会员 €29 · 2027 年开放'))}</span></div>
     <p class="small muted">${t(T('Make one thing your life needs in two hours, together. Each kit has the steps, the prompts and a finished example; you leave with your own version.', '两个小时，一起做出一件你生活里需要的东西。每个套件里有步骤、提示词和一个做好的例子，你带走的是你自己的版本。'))}</p>
     <div class="grid g3">${KITS.map(k => `<div class="card"><span class="kicker">${t(k.from)}</span><h3>${t(k.title)}</h3><p class="small muted">${t(k.d)}</p><p class="small"><span class="mono dim">${t(T('You leave with', '你会带走'))}</span> ${t(k.leave)}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></div></div>`).join('')}</div>
   </section>
@@ -872,21 +874,29 @@ V.grove = () => `
 V.join = () => `
   <div class="head">
     <span class="eyebrow">${t(T('Ways in', '加入方式'))}</span>
-    <h1 class="h1">${t(T('Three ways <em>in</em>.', '三种<em>加入</em>方式。'))}</h1>
+    <h1 class="h1">${t(T('Four ways <em>in</em>.', '四种<em>加入</em>方式。'))}</h1>
     <p class="lede">${t(T('Made from women, for women. AI is not the center: people, creativity and care are. Everyone is welcome to learn here.', '由女性创造，为女性设计。AI 不是中心，人、创造力和关怀才是。欢迎每个人来这里学习。'))}</p>
   </div>
-  <div class="grid g3">
+  <div class="grid g4">
     <section class="card tier"><span class="kicker">${t(T('Open', '开放'))}</span><span class="price">${t(T('Free', '免费'))}</span>
-      <ul>${[T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Step 1 of the main path: Choose What Matters', '主路径第 1 步：选择重要的事'), T('YouTube builds and project examples', 'YouTube 上的实做视频和项目示例'), T('Grove, on your phone', 'Grove 手机打卡')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <ul>${[T('Project stories, examples and YouTube builds', '项目故事、示例和 YouTube 实做视频'), T('Browse projects and post weekly updates', '浏览项目、发每周进展'), T('Step 1 of the main path: Choose What Matters', '主路径第 1 步：选择重要的事'), T('Grove, free forever', 'Grove 基础版，永久免费'), T('Free meetups', '免费 meetup')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
       <button class="btn ghost" type="button" data-act="join">${t(T('Create a free account', '免费注册'))}</button></section>
-    <section class="card tier hi"><span class="kicker m">${t(T('Build-along · 2 hours', 'Build-along · 2 小时'))}</span><span class="price">€29–49</span>
-      <ul>${[T('Two hours, together, around one project kit', '两小时，一起围绕一个项目套件来做'), T('Kits: job search, family habits, personal finance', '套件：求职、家庭习惯、个人理财'), T('You leave with your own working version', '带走你自己能用的版本'), T('Price to be tested; dates to be announced', '价格待测试，日期待定')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
-      <button class="btn" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></section>
-    <section class="card tier"><span class="kicker w">${t(T('Cohort', '共创营'))}</span><span class="price">€480 / €569</span>
-      <ul>${[T('February 2027 · 8 weeks, 5 live sessions, ≤ 12 people', '2027 年 2 月 · 8 周，5 次直播共创，最多 12 人'), T('The whole main path, Build with AI', '完整的主路径：用 AI 做成一件事'), T('Office hours and a small group that knows your project', 'Office hours，以及了解你项目的小组'), T('Financial support available', '有资助名额')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+    <section class="card tier"><span class="kicker m">${t(T('Build-along · 2 hours', 'Build-along · 2 小时'))}</span><span class="price">€39</span><span class="per">${t(T('€29 for members and partner communities', '会员和合作社群成员 €29'))}</span>
+      <ul>${[T('Two hours, together, around one project kit', '两小时，一起围绕一个项目套件来做'), T('Kits: job search, family habits, personal finance', '套件：求职、家庭习惯、个人理财'), T('Up to 12 people', '最多 12 人'), T('You leave with your own working version', '带走你自己能用的版本')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <button class="btn ghost" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></section>
+    <section class="card tier hi"><span class="kicker m">${t(T('Membership', '会员'))}</span><span class="price">€12 <span class="small" style="font-weight:500">${t(T('/ month', '/ 月'))}</span></span><span class="per">${t(T('or €120 a year · founding members €90 for year one', '或 €120 一年 · 创始会员第一年 €90'))}</span>
+      <ul>${[T('Kit library and replays', '套件库和回放'), T('Monthly Lab Call and your Circle', '每月 Lab Call 和你的 Circle 小组'), T('Grove member features: updates to your project page, group rings, Ran’s guided recordings', 'Grove 会员功能：进展同步到项目页、小组的圈、Ran 录的引导音频'), T('Build-alongs at €29', 'Build-along 会员价 €29')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
+      <button class="btn" type="button" data-act="join">${t(T('Join the waitlist', '加入候补'))}</button></section>
+    <section class="card tier"><span class="kicker w">${t(T('Cohort', '共创营'))}</span><span class="price">€480 / €569</span><span class="per">${t(T('standard / premium, as listed on our website', '标准 / 高级，以官网标价为准'))}</span>
+      <ul>${[T('February 2027 · 8 weeks, 5 live sessions, ≤ 12 people', '2027 年 2 月 · 8 周，5 次直播共创，最多 12 人'), T('The whole main path, Build with AI', '完整的主路径：用 AI 做成一件事'), T('Six months of membership included', '附送 6 个月会员'), T('Two half-price places in every cohort', '每期有 2 个半价资助名额')].map(x => `<li>${t(x)}</li>`).join('')}</ul>
       <a class="btn ghost" href="https://womenailab.pages.dev/winter-2026/" target="_blank" rel="noopener">${t(T('Apply for 2027 Winter', '申请 2027 冬季'))} ↗</a></section>
   </div>
-  <p class="small dim">${t(T('Standard or premium, as listed on our website. Membership, with the kit library, replays and Circle, comes later, once people come back for more.', '标准版或高级版，以官网标价为准。会员（套件库、回放和 Circle）等有回头客之后再开。'))}</p>
+  <section class="card" style="display:grid;gap:8px">
+    <span class="kicker">${t(T('For communities and organisations', '给社群和机构'))}</span>
+    <p class="small muted">${t(T('Co-host a build-along with us from €450 per session, or a cohort for your group of up to 12 from €3,600. Licensed kits and facilitator training for communities that want to run it themselves come later.', '和我们一起办 build-along，每场 €450 起；为你们的小组带一期 cohort（最多 12 人），€3,600 起。想自己办的社群，以后可以获得套件授权和主持人培训。'))}</p>
+    <div><a class="small" href="https://womenailab.pages.dev/contact/" target="_blank" rel="noopener">${t(T('Talk to us', '联系我们'))} ↗</a></div>
+  </section>
+  <p class="small dim">${t(T('Prices are our starting point and open in 2027; for now you can join the waitlist. Grove stays free; paid options for Grove, such as an AI coach, may come after the beta.', '这些价格是我们的起点，2027 年开放，现在可以先登记。Grove 基础版一直免费；Grove 的付费选项（比如 AI coach）可能在测试结束后推出。'))}</p>
   <div class="grid g3">
     ${[[T('Create', '创造'), T('Create, do not just consume. Practise by making real things.', '去创造，不只是消费。用做真东西来练习。')], [T('Co-create', '共创'), T('Small groups, deeper trust. Be seen, supported and challenged.', '小组，更深的信任。被看见、被支持、被挑战。')], [T('Stay human', '保持人性'), T('Keep your own judgment, your voice and what you own.', '保持你自己的判断、声音和你拥有的东西。')]].map(([h, p]) => `<div style="display:grid;gap:6px"><span class="kicker m">${t(h)}</span><p class="muted small">${t(p)}</p></div>`).join('')}
   </div>`;
@@ -1014,7 +1024,7 @@ V.story = () => {
       </section>` : ''}
       <section class="card" style="display:grid;gap:8px">
         <div class="row between"><span class="kicker">${t(T('Starter kit', '入门套件'))}</span>${st('proto')}</div>
-        ${kit ? `<h3>${t(kit.title)}</h3><p class="small muted">${t(kit.d)}</p><p class="small"><span class="mono dim">${t(T('Two-hour build-along', '两小时 build-along'))}</span> ${t(T('€29–49, price to be tested · dates to be announced', '€29–49，价格待测试 · 日期待定'))}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></div>`
+        ${kit ? `<h3>${t(kit.title)}</h3><p class="small muted">${t(kit.d)}</p><p class="small"><span class="mono dim">${t(T('Two-hour build-along', '两小时 build-along'))}</span> ${t(T('€39, €29 for members · opens in 2027', '€39，会员 €29 · 2027 年开放'))}</p><div><button class="btn sm ghost" type="button" data-act="rsvp">${t(T('Tell me when', '有日期时告诉我'))}</button></div>`
           : `<p class="small muted">${t(T('No kit for this project yet. When a creator turns a project like this into steps, prompts and an example, it becomes a kit others can follow.', '这个项目还没有套件。等创作者把它整理成步骤、提示词和一个例子，它就会变成别人能照着做的套件。'))}</p>`}
       </section>
       <section class="card" style="display:grid;gap:8px">
@@ -1068,7 +1078,7 @@ function render() {
   document.getElementById('memberName').textContent = t(T('Mei · example member', 'Mei · 示例会员'));
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   const v = document.getElementById('view');
-  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.6.2</span></div>` + V[r]();
+  v.innerHTML = `<div class="proto"><b>${t(T('Prototype', '原型'))}</b><span>${t(T('Sample data · nothing is saved or sent', '示例数据 · 不保存、不发送'))}</span><span>v0.6.3</span></div>` + V[r]();
   v.classList.remove('view'); void v.offsetWidth; v.classList.add('view');
 }
 
